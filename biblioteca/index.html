@@ -371,6 +371,7 @@ async function salvaAccesso(t,p){
 }
 async function adminUI(){
   const a=$("#admin");a.hidden=false;$("#sezioni").style.marginTop="18px";
+  if(!window.crypto?.subtle){a.innerHTML=`<h2 class="sec">Gestione biblioteca</h2><div class="adm" style="max-width:520px"><h3>🔒 Serve la connessione sicura</h3><p>La gestione funziona solo con l'indirizzo <b>https://</b>. Se il certificato del sito è pronto, <a href="https://${location.host}${location.pathname}?gestione" style="color:var(--terra)">aprila da qui</a>; altrimenti riprova fra qualche ora.</p></div>`;return}
   const LOCK='<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
   if(!tokenSbloccato){
     try{const r=await fetch("accesso.json?"+Date.now());accesso=r.ok?await r.json():null}catch(e){accesso=null}
