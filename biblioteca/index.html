@@ -265,7 +265,12 @@ async function carica(){
   try{const r=await fetch("libri.json?"+Date.now());libri=r.ok?await r.json():[]}catch(e){libri=[]}
   if(!libri.length&&!ADMIN){libri=DEMO;demo=true}
   disegna();
+  const q=new URLSearchParams(location.search).get("libro");const b=q&&libri.find(x=>x.isbn===q);if(b)apri(b);
 }
+function linkLibro(b){const base=location.origin+location.pathname.replace(/[^/]*$/,"");return b.approfondimento?base+"a/"+b.isbn+"/":base+"?libro="+b.isbn}
+async function condividi(isbn){const b=libri.find(x=>x.isbn===isbn),u=linkLibro(b),t=(b.approfondimento?.titolo||b.titolo)+" – Biblioteca del Circolo Ricreazione";
+  if(navigator.share){try{await navigator.share({title:t,url:u})}catch(e){}return}
+  try{await navigator.clipboard.writeText(u);const el=document.getElementById("shBtn");if(el)el.lastChild.textContent=" Link copiato ✓"}catch(e){prompt("Copia il link:",u)}}
 function disegna(){
   const conta=s=>libri.filter(b=>b.sezione===s).length;
   $("#nLibri").textContent=libri.length;
@@ -299,6 +304,7 @@ function apri(b){
    ${a.immagini?.length?`<div class="gal ${a.immagini.length===1?"uno":""}">${a.immagini.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>`:""}
    ${a.audio?`<div class="player">${player(a.audio)}</div>`:""}
    ${a.testo?`<div class="tt">${esc(a.testo)}</div>`:`<div style="height:16px"></div>`}</div>`)(b.approfondimento):""}
+  <div style="padding:0 22px"><button class="btn ghost" id="shBtn" style="width:100%" onclick="condividi('${esc(b.isbn)}')">${svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>')} Condividi</button></div>
   <div class="cta">${svg('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}<div><b>Ti aspetta al Circolo Ricreazione.</b><br>Passa a trovarci e leggilo con calma, qui da noi.</div></div>`;
   dlg.showModal()}
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
@@ -376,14 +382,14 @@ async function adminUI(){
   if(!tokenSbloccato){
     try{const r=await fetch("accesso.json?"+Date.now());accesso=r.ok?await r.json():null}catch(e){accesso=null}
     if(accesso){
-      a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v10</span></h2>
+      a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v11</span></h2>
       <div class="adm" style="max-width:420px"><h3><span class="ic">${svg(LOCK)}</span>Area riservata</h3>
       <label>Password</label><input id="pw" type="password" autocomplete="current-password">
       <button class="btn" id="sblocca">${svg('<path d="M5 12h14M13 6l6 6-6 6"/>')}Entra</button><div id="msg"></div></div>`;
       const go=async()=>{msg("Controllo…");try{tokenSbloccato=await decifra(accesso,$("#pw").value);adminUI()}catch(e){msg("❌ Password sbagliata.")}};
       $("#sblocca").onclick=go;$("#pw").onkeydown=e=>{if(e.key==="Enter")go()};$("#pw").focus();return;
     }
-    a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v10</span></h2>
+    a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v11</span></h2>
     <div class="adm" style="max-width:520px"><h3><span class="ic">${svg(LOCK)}</span>Primo accesso</h3>
     <p class="sub" style="margin:4px 0 0">Da fare una volta sola: dopo basterà la password, da qualsiasi dispositivo.</p>
     <label>Token GitHub</label><input id="sTok" type="password" autocomplete="off">
@@ -397,7 +403,7 @@ async function adminUI(){
   }
   const c=cfg();
   const H=(p,t,sub)=>`<h3><span class="ic">${svg(p)}</span>${t}</h3>${sub?`<p class="sub" style="margin:0">${sub}</p>`:""}`;
-  a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v10</span> <button class="btn ghost" id="esci" style="margin:0 0 0 auto;padding:6px 12px;font-size:.8rem">Esci</button></h2>
+  a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v11</span> <button class="btn ghost" id="esci" style="margin:0 0 0 auto;padding:6px 12px;font-size:.8rem">Esci</button></h2>
   <div class="adm"><details><summary style="cursor:pointer;display:flex;align-items:center;gap:10px"><span class="ic" style="width:36px;height:36px;border-radius:10px;background:var(--paper2);color:var(--green);display:grid;place-items:center">${svg(LOCK)}</span><b style="font-family:var(--serif);font-size:1.1rem">Cambia password o token</b></summary>
    <label>Nuovo token (lascia vuoto per tenere quello attuale)</label><input id="cToken" type="password" autocomplete="off">
    <div class="row"><div><label>Nuova password</label><input id="cPw" type="password" autocomplete="new-password"></div><div><label>Ripetila</label><input id="cPw2" type="password" autocomplete="new-password"></div></div>
@@ -493,8 +499,25 @@ async function salvaAp(isbn,ap){
   const lista=await leggiLibri();const b=lista.find(x=>x.isbn===isbn);
   if(ap)b.approfondimento=ap;else delete b.approfondimento;
   await scriviLibri(lista,(ap?"Approfondimento: ":"Rimosso approfondimento: ")+b.titolo);
+  if(ap){try{await scriviPaginaAp(b)}catch(e){}}
   libri=lista;disegna();mostraLista();$("#apEd").hidden=true;msg(`✅ Approfondimento ${ap?"salvato":"eliminato"} per «${esc(b.titolo)}». Online entro 1-2 minuti.`);$("#msg").scrollIntoView({behavior:"smooth"});
 }
+function paginaAp(b){
+  const a=b.approfondimento,site=location.origin+location.pathname.replace(/[^/]*$/,"");
+  const abs=u=>!u?"":/^https?:/.test(u)?u:site+u.replace(/\?.*$/,"");
+  const img=abs(a.immagini?.[0])||abs(b.copertina)||location.origin+"/img/copertina-podcast.jpg";
+  const t=esc((a.titolo||b.titolo)+" – "+b.titolo+", "+b.autori);
+  const d=esc(((a.testo||b.descrizione||"Un commento da ascoltare dalla biblioteca del Circolo Ricreazione").replace(/\s+/g," ")).slice(0,200));
+  const go="../../?libro="+encodeURIComponent(b.isbn);
+  return `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${t}</title><meta name="description" content="${d}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Biblioteca del Circolo Ricreazione · ARCI Medicina">
+<meta property="og:title" content="🎧 ${t}"><meta property="og:description" content="${d}"><meta property="og:image" content="${esc(img)}">
+<meta property="og:url" content="${esc(site+"a/"+b.isbn+"/")}"><meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0;url=${go}"><script>location.replace(${JSON.stringify(go)})<\/script></head>
+<body style="font-family:sans-serif;padding:30px"><a href="${go}">Apri l'approfondimento</a></body></html>`}
+async function scriviPaginaAp(b){const p="a/"+b.isbn+"/index.html",ex=await gh(p);
+  await gh(p,{method:"PUT",body:JSON.stringify({message:"Pagina condivisione "+b.titolo,content:b64(paginaAp(b)),sha:ex?.sha,branch:cfg().branch||"main"})})}
 function riduciImg(file,max){return new Promise(ok=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const cv=document.createElement("canvas");cv.width=img.width*k;cv.height=img.height*k;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);ok(cv.toDataURL("image/jpeg",.82))};img.src=URL.createObjectURL(file)})}
 async function aggiornaLista(){try{libri=await leggiLibri();disegna();mostraLista()}catch(e){$("#alist").textContent="Errore: "+e.message}}
 function mostraLista(){
