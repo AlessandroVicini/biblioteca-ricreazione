@@ -227,6 +227,7 @@ const IC={
  "Poesia":'<path d="M20 4C12 4 6 10 6 18l-2 2M6 18c8 0 14-6 14-14M10 14l5-5"/>'};
 const COL={"Narrativa italiana":"#1f5a4c","Narrativa straniera":"#33607f","Gialli e thriller":"#2a2a33","Fantasy e fantascienza":"#5b4b8a","Storia":"#8a5a2b","Toscana e territorio":"#6b7d3a","Saggistica":"#b5532f","Biografie":"#7d4060","Cucina":"#c0782a","Ragazzi":"#d0663f","Fumetti":"#2f7f8f","Poesia":"#8b3a4f"};
 const SEZIONI=Object.keys(IC);
+const ADMIN=/admin|gestione/i.test(location.hash+location.search);
 const ICUFFIE='<path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
 function player(u){
   if(!u)return"";u=u.trim();let m;
@@ -262,7 +263,7 @@ function card(b){return `<button class="book" data-i="${esc(b.isbn)}">${cover(b)
 /* ---------- catalogo pubblico ---------- */
 async function carica(){
   try{const r=await fetch("libri.json?"+Date.now());libri=r.ok?await r.json():[]}catch(e){libri=[]}
-  if(!libri.length&&location.hash!=="#admin"){libri=DEMO;demo=true}
+  if(!libri.length&&!ADMIN){libri=DEMO;demo=true}
   disegna();
 }
 function disegna(){
@@ -595,7 +596,8 @@ async function fotoCodice(file){
 }
 
 
-if(location.hash==="#admin")adminUI();
+if(ADMIN)adminUI();
+window.addEventListener("hashchange",()=>{if(/admin|gestione/i.test(location.hash)&&!ADMIN)location.reload()});
 carica();
 </script>
 </body>
