@@ -2,7 +2,7 @@
 
 Sito del circolo con la biblioteca online.
 
-- Sito: https://alessandrovicini.github.io/biblioteca-ricreazione/
+- Sito: https://arcimedicina.it/
 - Biblioteca: .../biblioteca/
 - Gestione biblioteca: .../biblioteca/#admin
 
