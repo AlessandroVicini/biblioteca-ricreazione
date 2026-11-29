@@ -1,8 +1,9 @@
-# Biblioteca del Circolo Ricreazione
+# Circolo Ricreazione · ARCI Medicina
 
-Catalogo online dei libri del Circolo, con copertine.
+Sito del circolo con la biblioteca online.
 
 - Sito: https://alessandrovicini.github.io/biblioteca-ricreazione/
-- Gestione: https://alessandrovicini.github.io/biblioteca-ricreazione/#admin
+- Biblioteca: .../biblioteca/
+- Gestione biblioteca: .../biblioteca/#admin
 
-I dati stanno in `libri.json`, le foto delle copertine in `copertine/`.
+Serate: modificare `eventi.json`. Libri: `biblioteca/libri.json` (si gestisce dall area admin).

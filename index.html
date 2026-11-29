@@ -3,587 +3,293 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Biblioteca del Circolo Ricreazione</title>
+<title>Circolo Ricreazione · ARCI Medicina</title>
+<meta name="description" content="Il circolo ARCI di Medicina (Pescia), nella vecchia scuola del paese: bar per i soci, serate, biblioteca, spazio di lavoro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#f7f2e9;--paper2:#efe7d8;--ink:#1f2a24;--ink2:#4d564f;--muted:#8a8f86;
-  --green:#1f3d33;--green2:#2e5a4a;--terra:#b5532f;--gold:#c99a3d;--card:#fffcf6;--line:#e4dccb;
-  --r:16px;--sh:0 1px 2px rgba(31,42,36,.06),0 8px 24px rgba(31,42,36,.08);
-  --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,-apple-system,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+:root{--paper:#f7f2e9;--paper2:#efe7d8;--ink:#1f2a24;--ink2:#4d564f;--muted:#8a8f86;--green:#1f3d33;--green2:#2e5a4a;--terra:#b5532f;--gold:#c99a3d;--card:#fffcf6;--line:#e4dccb;
+  --r:18px;--sh:0 1px 2px rgba(31,42,36,.06),0 10px 28px rgba(31,42,36,.09);--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:inherit}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
-/* top */
-.top{position:sticky;top:0;z-index:20;background:rgba(247,242,233,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 18px}
-.logo{width:38px;height:38px;border-radius:11px;background:var(--green);color:var(--paper);display:grid;place-items:center}
-.brand b{display:block;font-family:var(--serif);font-size:1.05rem;font-weight:600;line-height:1.1}
-.brand span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.top nav{margin-left:auto;display:flex;gap:4px}
-.top nav a{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;color:var(--ink2);text-decoration:none;font-size:.9rem;font-weight:500}
-.top nav a:hover{background:var(--paper2)}
-@media(max-width:640px){.top nav a span{display:none}}
+/* barra */
+.top{position:sticky;top:0;z-index:30;background:rgba(247,242,233,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--green);color:var(--gold);display:grid;place-items:center;flex:none}
+.brand{text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand b{display:block;font-family:var(--serif);font-weight:600;font-size:1.08rem;line-height:1.1}
+.brand span{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.menu{margin-left:auto;display:flex;gap:2px}
+.menu a{text-decoration:none;padding:8px 11px;border-radius:10px;font-size:.9rem;font-weight:500;color:var(--ink2)}
+.menu a:hover{background:var(--paper2)}
+.menu a.hl{background:var(--terra);color:#fff}
+.burger{display:none;margin-left:auto;border:0;background:none;padding:8px;color:var(--ink)}
+@media(max-width:900px){.burger{display:block}.menu{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:var(--card);border-bottom:1px solid var(--line);padding:8px 14px 14px;box-shadow:var(--sh)}.menu.open{display:flex}.menu a{padding:12px}}
 
 /* hero */
-.hero{background:radial-gradient(1200px 400px at 80% -20%,#36685a 0,transparent 60%),var(--green);color:var(--paper);padding:48px 18px 70px;position:relative;overflow:hidden}
-.hero .in{max-width:1120px;margin:0 auto;position:relative}
-.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.05;margin:10px 0 12px;max-width:16ch}
-.hero h1 em{color:var(--gold);font-style:italic}
-.hero p{max-width:46ch;color:#d9e2dc;line-height:1.55;margin:0 0 26px}
-.sbox{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:6px 6px 6px 16px;max-width:560px;box-shadow:0 10px 30px rgba(0,0,0,.25);color:var(--ink2)}
-.sbox input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:1rem;padding:10px 0;color:var(--ink);min-width:0}
-.sbox button{border:0;background:var(--terra);color:#fff;border-radius:10px;padding:10px 14px;display:flex}
-.stats{display:flex;gap:26px;margin-top:26px;font-size:.85rem;color:#c5d2ca}
-.stats b{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--paper);font-weight:600}
-.shelf-art{position:absolute;right:-10px;bottom:-70px;display:flex;align-items:flex-end;gap:6px;opacity:.9}
-.shelf-art i{display:block;width:26px;border-radius:3px 3px 0 0}
-@media(max-width:760px){.shelf-art{display:none}}
-
-main{max-width:1120px;margin:0 auto;padding:0 18px 60px}
-h2.sec{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:44px 0 6px;display:flex;align-items:center;gap:10px}
-.sub{color:var(--muted);margin:0 0 18px;font-size:.92rem}
-
-/* sezioni */
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:-34px;position:relative}
-.cat{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:16px 14px;text-align:left;box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px;transition:transform .15s,border-color .15s}
-.cat:hover{transform:translateY(-2px)}
-.cat .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--c);color:#fff}
-.cat .ic svg.i{width:24px;height:24px}
-.cat b{font-weight:600;font-size:.95rem;line-height:1.2}
-.cat small{color:var(--muted);font-size:.8rem}
-.cat.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c),var(--sh)}
-.cat.all .ic{background:var(--ink)}
-@media(max-width:640px){.cats{grid-template-columns:1fr 1fr;gap:8px}.cat{flex-direction:row;align-items:center;padding:10px;gap:10px;border-radius:12px}.cat .ic{width:38px;height:38px;border-radius:10px}.cat b{font-size:.84rem}.cat small{font-size:.72rem}}
-
-/* barra filtro */
-.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--c,var(--ink));color:#fff;border-radius:999px;padding:6px 8px 6px 12px;font-size:.85rem;font-weight:500;border:0}
-.pill svg.i{width:16px;height:16px}
-.bar select{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font:inherit;font-size:.85rem;color:var(--ink2)}
-
-/* libri */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:26px 18px}
-.book{border:0;background:none;padding:0;text-align:left}
-.cv{position:relative;aspect-ratio:2/3;border-radius:4px 8px 8px 4px;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,.12),0 12px 24px -8px rgba(31,42,36,.35);transition:transform .2s}
-.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18) 0,rgba(255,255,255,.12) 3%,transparent 7%)}
-.book:hover .cv{transform:translateY(-4px) rotate(-.6deg)}
-.cv img{width:100%;height:100%;object-fit:cover;display:block}
-.ph{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:16px 12px 14px 16px;color:#fff}
-.ph .pt{font-family:var(--serif);font-weight:600;font-size:1rem;line-height:1.15}
-.ph .pa{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.ph .orn{width:28px;height:2px;background:currentColor;opacity:.6}
-.tag{position:absolute;left:8px;top:8px;z-index:1;width:28px;height:28px;border-radius:8px;background:rgba(255,252,246,.94);color:var(--c);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.tag svg.i{width:17px;height:17px}
-.book .t{font-weight:600;font-size:.92rem;margin-top:12px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.book .a{font-size:.8rem;color:var(--muted);margin-top:2px}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}
-.empty svg.i{width:40px;height:40px;color:var(--line)}
-
-/* novità */
-.row-scroll{display:grid;grid-auto-flow:column;grid-auto-columns:136px;gap:18px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
-
-/* come funziona */
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;gap:14px}
-.step .n{width:44px;height:44px;flex:none;border-radius:50%;background:var(--paper2);color:var(--green);display:grid;place-items:center}
-.step b{display:block;font-family:var(--serif);font-size:1.05rem;margin-bottom:3px}
-.step p{margin:0;color:var(--ink2);font-size:.88rem;line-height:1.45}
-footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 18px 40px;border-top:1px solid var(--line)}
-footer a{color:var(--muted)}
-
-/* approfondimenti */
-.ap-row{display:grid;grid-auto-flow:column;grid-auto-columns:min(320px,82vw);gap:16px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
-.ap{border:0;padding:0;text-align:left;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
-.ap .img{aspect-ratio:16/10;background:var(--c);position:relative;overflow:hidden}
-.ap .img img{width:100%;height:100%;object-fit:cover;display:block}
-.ap .img .cv{position:absolute;left:18px;bottom:-30px;width:92px;transform:rotate(-4deg)}
-.ap .badge{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:6px;background:rgba(255,252,246,.95);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:600}
-.ap .badge svg.i{width:16px;height:16px;color:var(--terra)}
-.ap .tx{padding:14px 16px 16px}
-.ap .tx b{font-family:var(--serif);font-size:1.08rem;font-weight:600;display:block;line-height:1.2}
-.ap .tx small{color:var(--muted);font-size:.82rem}
-.ribbon{position:absolute;right:8px;top:8px;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.ribbon svg.i{width:16px;height:16px}
-.apbox{margin:0 22px 8px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.apbox .hd{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--paper2)}
-.apbox .hd svg.i{color:var(--terra);width:24px;height:24px}
-.apbox .hd b{font-family:var(--serif);font-size:1.1rem;font-weight:600;display:block}
-.apbox .hd small{color:var(--muted)}
-.gal{display:grid;grid-auto-flow:column;grid-auto-columns:85%;gap:8px;overflow-x:auto;padding:12px 16px 0;scroll-snap-type:x mandatory}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;scroll-snap-align:start}
-.gal.uno{grid-auto-columns:100%}
-.player{padding:12px 16px 0}
-.player iframe{width:100%;border:0;border-radius:12px}
-.player audio{width:100%}
-.ascolta{display:inline-flex;align-items:center;gap:8px;background:var(--terra);color:#fff;text-decoration:none;border-radius:10px;padding:10px 14px;font-weight:600;font-size:.9rem}
-.apbox .tt{padding:12px 16px 16px;color:var(--ink2);line-height:1.6;font-size:.93rem;white-space:pre-line}
-.apgrid{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.apgrid div{position:relative}.apgrid img{width:80px;height:60px;object-fit:cover;border-radius:6px}
-.apgrid button{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--terra);color:#fff;font-size:.8rem;line-height:1}
-/* scheda */
-dialog{border:0;padding:0;background:var(--card);border-radius:22px;width:min(640px,94vw);max-height:90vh;box-shadow:0 30px 80px rgba(0,0,0,.35);color:var(--ink)}
-dialog::backdrop{background:rgba(20,28,24,.55);backdrop-filter:blur(3px)}
-.dh{position:relative;background:var(--c);padding:26px 22px 0;display:flex;gap:20px;align-items:flex-end}
-.dh .cv{width:130px;flex:none;margin-bottom:-36px}
-.dh .who{color:#fff;padding-bottom:18px}
-.dh .who .s{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
-.dh .who .s svg.i{width:15px;height:15px}
-.dh h3{font-family:var(--serif);font-weight:600;font-size:1.45rem;margin:6px 0 4px;line-height:1.15}
-.close{position:absolute;right:12px;top:12px;border:0;background:rgba(255,255,255,.2);color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
-.db{padding:50px 22px 8px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.fact{display:inline-flex;align-items:center;gap:6px;background:var(--paper2);border-radius:8px;padding:6px 10px;font-size:.82rem;color:var(--ink2)}
-.fact svg.i{width:16px;height:16px}
-.desc{color:var(--ink2);line-height:1.6;font-size:.93rem;max-height:200px;overflow:auto}
-.cta{margin:16px 22px 22px;display:flex;gap:12px;align-items:center;background:var(--green);color:var(--paper);border-radius:14px;padding:14px 16px;font-size:.9rem;line-height:1.4}
-.cta svg.i{width:28px;height:28px;color:var(--gold)}
-@media(max-width:560px){dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:92vh}.dh .cv{width:104px}.dh h3{font-size:1.2rem}}
-
-/* admin */
-.adm{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:18px 0;box-shadow:var(--sh)}
-.adm h3{margin:0 0 4px;font-family:var(--serif);font-weight:600;font-size:1.2rem;display:flex;align-items:center;gap:10px}
-.adm h3 .ic{width:36px;height:36px;border-radius:10px;background:var(--paper2);color:var(--green);display:grid;place-items:center}
-.adm label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.04em;color:var(--ink2);margin:14px 0 5px}
-.adm input,.adm select,.adm textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.95rem;background:#fff;color:var(--ink)}
-.adm input:focus,.adm select:focus,.adm textarea:focus{outline:2px solid var(--green2);outline-offset:-1px}
-.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:600;font-size:.92rem;margin-top:14px}
-.btn.terra{background:var(--terra)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.5}
+.hero{background:radial-gradient(900px 420px at 85% -10%,#3b6d5e 0,transparent 60%),var(--green);color:var(--paper);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:64px}
+.eyebrow{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.02;margin:12px 0 16px}
+.hero h1 em{color:var(--gold)}
+.hero p{color:#d6e0da;max-width:44ch;margin:0 0 26px;font-size:1.05rem}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 18px;font-weight:600;font-size:.95rem;text-decoration:none;border:0;cursor:pointer}
+.btn.terra{background:var(--terra);color:#fff}.btn.light{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn.green{background:var(--green);color:#fff}.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .btn svg.i{width:18px;height:18px}
-#msg{margin-top:12px;font-size:.9rem;color:var(--ink2)}
-video{width:100%;border-radius:12px;margin-top:10px;display:none;cursor:pointer;outline:3px solid var(--terra);outline-offset:-3px}
-.alist{display:flex;flex-direction:column;max-height:460px;overflow:auto}
-.ai{display:flex;gap:12px;align-items:center;font-size:.88rem;border-bottom:1px solid var(--line);padding:8px 0}
-.ai img{width:34px;height:50px;object-fit:cover;border-radius:3px}
-.ai span{flex:1;line-height:1.35}
-.ai button{font-size:.8rem;padding:6px 10px;border:1px solid var(--line);background:#fff;border-radius:8px}
-#anteprima .cover{width:90px;border-radius:4px;box-shadow:var(--sh)}
-.admin-badge{background:var(--terra);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.1em;padding:3px 8px;border-radius:6px;text-transform:uppercase}
+.school{width:100%;max-width:420px;justify-self:end}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr;padding-top:40px}.school{max-width:300px;justify-self:center;order:-1}}
+
+/* orari flottanti */
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-36px;position:relative;z-index:2}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);display:flex;gap:14px}
+.q .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none;color:#fff}
+.q b{display:block;font-size:.95rem}.q span{font-size:.88rem;color:var(--ink2)}
+@media(max-width:800px){.quick{grid-template-columns:1fr}}
+
+section{padding:64px 0 10px}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.1;margin:8px 0 10px}
+.lead{color:var(--ink2);max-width:62ch;margin:0 0 26px;font-size:1.02rem}
+
+/* servizi */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:transform .15s}
+a.s:hover{transform:translateY(-3px)}
+.s .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff}
+.s .ic svg.i{width:26px;height:26px}
+.s b{font-family:var(--serif);font-size:1.2rem;font-weight:600}
+.s p{margin:0;color:var(--ink2);font-size:.92rem}
+.s small{margin-top:auto;color:var(--terra);font-weight:600;font-size:.85rem;display:flex;align-items:center;gap:4px}
+
+/* serate */
+.evcard{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin-bottom:12px}
+.date{width:72px;text-align:center;background:var(--terra);color:#fff;border-radius:14px;padding:8px 0}
+.date b{display:block;font-family:var(--serif);font-size:1.8rem;line-height:1}.date span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.evcard h3{margin:0 0 2px;font-family:var(--serif);font-weight:600;font-size:1.2rem}.evcard p{margin:0;color:var(--ink2);font-size:.9rem}
+@media(max-width:640px){.evcard{grid-template-columns:auto 1fr}.evcard .btn{grid-column:1/-1;justify-content:center}}
+.noev{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:22px;color:var(--ink2);display:flex;gap:14px;align-items:center}
+.past{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.past span{background:var(--paper2);border-radius:999px;padding:7px 13px;font-size:.85rem;color:var(--ink2)}
+.book-band{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px;background:var(--green);color:var(--paper);border-radius:var(--r);padding:18px 20px}
+.book-band div{flex:1;min-width:200px}.book-band b{font-family:var(--serif);font-size:1.15rem}
+
+/* circolo */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+@media(max-width:800px){.split{grid-template-columns:1fr}}
+.tessera{background:linear-gradient(135deg,#b5532f,#8c3b22);color:#fff;border-radius:20px;padding:24px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.tessera::after{content:"ARCI";position:absolute;right:-10px;bottom:-30px;font-family:var(--serif);font-size:7rem;font-weight:700;opacity:.12}
+.tessera .p{font-family:var(--serif);font-size:2.6rem;font-weight:600;line-height:1}
+.tessera ul{padding-left:18px;margin:14px 0 0;font-size:.92rem}
+.facts{display:grid;gap:10px}
+.fact{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fact svg.i{color:var(--terra);margin-top:2px}
+
+/* biblioteca */
+.lib{background:var(--paper2);border-radius:28px;padding:34px 24px;margin-top:10px}
+.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:110px;gap:16px;overflow-x:auto;padding:6px 2px 18px;scrollbar-width:none}
+.cv{aspect-ratio:2/3;border-radius:3px 7px 7px 3px;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,.12),0 12px 22px -8px rgba(31,42,36,.35);position:relative;display:block}
+.cv img{width:100%;height:100%;object-fit:cover}
+.cv .ph{width:100%;height:100%;padding:12px 10px 10px 14px;color:#fff;font-family:var(--serif);font-weight:600;font-size:.88rem;line-height:1.15;display:flex;align-items:flex-end}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18) 0,rgba(255,255,255,.12) 3%,transparent 7%)}
+
+/* progetto */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.pl{border-radius:var(--r);padding:20px;color:#fff}
+.pl b{font-family:var(--serif);font-size:1.12rem;display:block;margin:10px 0 4px}.pl p{margin:0;font-size:.9rem;opacity:.9}
+details.more{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 20px}
+details.more summary{cursor:pointer;padding:14px 0;font-weight:600}
+details.more ul{color:var(--ink2);font-size:.93rem;padding-left:18px}
+
+/* sostieni */
+.give{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.give{grid-template-columns:1fr}}
+.g{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.g h3{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:1.25rem;display:flex;gap:10px;align-items:center}
+.iban{display:flex;align-items:center;gap:10px;background:var(--paper2);border-radius:12px;padding:12px 14px;font-family:ui-monospace,monospace;font-size:.95rem;word-break:break-all;margin:10px 0}
+.iban button{margin-left:auto;border:0;background:var(--green);color:#fff;border-radius:8px;padding:7px 10px;font:inherit;font-size:.8rem;cursor:pointer;font-family:var(--sans);flex:none}
+.uses{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.uses span{background:var(--paper2);border-radius:999px;padding:6px 12px;font-size:.84rem}
+
+/* contatti */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+.clist{display:grid;gap:10px}
+.c{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none}
+.c .ic{width:42px;height:42px;border-radius:12px;background:var(--paper2);color:var(--green);display:grid;place-items:center;flex:none}
+.c small{display:block;color:var(--muted);font-size:.78rem}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:320px;background:var(--paper2)}
+.map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+footer{margin-top:70px;background:var(--green);color:#c9d5ce;padding:34px 0 40px;font-size:.88rem}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer b{color:var(--paper);font-family:var(--serif);font-size:1.05rem}
+.soc{display:flex;gap:8px}.soc a{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff}
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-  <div class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></div>
-  <div class="brand"><b>Biblioteca del Circolo</b><span>Circolo Ricreazione · Medicina</span></div>
-  <nav>
-    <a href="#sezioni"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Sezioni</span></a>
-    <a href="#catalogo"><svg class="i" viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 5l4 15M17 4h3v16h-3z"/></svg><span>Catalogo</span></a>
-    <a href="#come"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Vieni al circolo</span></a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><span class="mark"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5M12 4v0"/><circle cx="12" cy="9.5" r="1.3"/></svg></span><span><b>Circolo Ricreazione</b><span>ARCI · Medicina</span></span></a>
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.menu').classList.toggle('open')"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="menu" onclick="if(event.target.tagName==='A')this.classList.remove('open')">
+    <a href="#serate">Serate</a><a href="#circolo">Il circolo</a><a href="biblioteca/">Biblioteca</a><a href="#progetto">Il progetto</a><a href="#sostienici">Sostienici</a><a href="#contatti" class="hl">Contatti</a>
   </nav>
 </div></header>
 
-<section class="hero"><div class="in">
-  <div class="eyebrow">Libri da leggere insieme</div>
-  <h1>Scegli il libro, <em>leggilo</em> al Circolo.</h1>
-  <p>Tutti i titoli della nostra biblioteca, con copertine e trame. Trova quello che ti incuriosisce e vieni a sfogliarlo con calma, davanti a un caffè.</p>
-  <div class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Titolo, autore, argomento…" autocomplete="off"><button onclick="document.getElementById('catalogo').scrollIntoView()" aria-label="Cerca"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-  <div class="stats"><div><b id="nLibri">0</b>libri</div><div><b id="nAutori">0</b>autori</div><div><b id="nSez">0</b>sezioni</div></div>
-  <div class="shelf-art" aria-hidden="true"><i style="height:150px;background:#b5532f"></i><i style="height:180px;background:#c99a3d"></i><i style="height:130px;background:#e9dfcc"></i><i style="height:200px;background:#5c7f72"></i><i style="height:160px;background:#8b3a4f"></i><i style="height:140px;width:34px;background:#d7b56d"></i><i style="height:185px;background:#3f6c8a"></i></div>
+<section class="hero" style="padding:0"><div class="wrap">
+  <div>
+    <div class="eyebrow">ARCI Nuovi Sentieri per Medicina APS</div>
+    <h1>Si torna a scuola,<br>per <em>stare insieme</em>.</h1>
+    <p>Il circolo ARCI di Medicina vive nella vecchia scuola del paese: un caffè, una cena insieme, un libro da sfogliare, un tavolo dove lavorare. Ci vediamo alla ricreazione.</p>
+    <div class="ctas">
+      <a class="btn terra" href="#serate"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Le prossime serate</a>
+      <a class="btn light" href="biblioteca/"><svg class="i" viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>La biblioteca</a>
+    </div>
+  </div>
+  <svg class="school" viewBox="0 0 400 300" aria-hidden="true">
+    <path d="M0 260 Q100 200 200 235 T400 220 V300 H0z" fill="#2e5a4a"/>
+    <path d="M0 275 Q120 240 230 262 T400 255 V300 H0z" fill="#264c3f"/>
+    <rect x="95" y="120" width="210" height="125" fill="#efe7d8"/>
+    <path d="M80 125 L200 60 L320 125z" fill="#b5532f"/>
+    <rect x="185" y="185" width="30" height="60" rx="15" fill="#1f3d33"/>
+    <g fill="#c99a3d"><rect x="115" y="145" width="28" height="32" rx="3"/><rect x="155" y="145" width="20" height="32" rx="3" opacity=".0"/><rect x="257" y="145" width="28" height="32" rx="3"/><rect x="115" y="195" width="28" height="32" rx="3"/><rect x="257" y="195" width="28" height="32" rx="3"/></g>
+    <circle cx="200" cy="100" r="13" fill="#efe7d8"/><path d="M200 92v8l5 4" stroke="#1f3d33" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <rect x="150" y="128" width="100" height="14" rx="3" fill="#1f3d33"/><text x="200" y="138.5" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#efe7d8" letter-spacing="1.5">RICREAZIONE</text>
+    <path d="M335 245 c-6-30-2-70 8-100 c10 30 14 70 8 100z" fill="#1a3a2f"/><path d="M60 245 c-5-25-1-55 7-80 c8 25 11 55 6 80z" fill="#1a3a2f"/>
+    <circle cx="340" cy="45" r="16" fill="#c99a3d" opacity=".9"/>
+  </svg>
 </div></section>
 
-<main>
-  <div id="admin" hidden></div>
-  <div class="cats" id="sezioni"></div>
-
-  <div id="apBox" hidden><h2 class="sec"><svg class="i" viewBox="0 0 24 24" style="width:26px;height:26px;color:var(--terra)"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/></svg>Approfondimenti</h2><p class="sub">Commenti da ascoltare e immagini su alcuni libri scelti.</p><div class="ap-row" id="apRow"></div></div>
-  <div id="novitaBox"><h2 class="sec">Arrivati da poco</h2><p class="sub">Gli ultimi libri entrati negli scaffali.</p><div class="row-scroll" id="novita"></div></div>
-
-  <h2 class="sec" id="catalogo">Il catalogo</h2>
-  <div class="bar"><span id="filtro"></span><span class="sub" id="count" style="margin:0"></span>
-    <select id="ord"><option value="t">Titolo A-Z</option><option value="a">Autore A-Z</option><option value="n">Più recenti</option></select></div>
-  <div class="grid" id="grid"></div>
-
-  <h2 class="sec" id="come">Come funziona</h2>
-  <div class="how">
-    <div class="step"><div class="n"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><div><b>Cerca</b><p>Sfoglia le sezioni o cerca per titolo, autore o argomento.</p></div></div>
-    <div class="step"><div class="n"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><div><b>Scegli</b><p>Apri la scheda: copertina, trama e lo scaffale dove trovarlo.</p></div></div>
-    <div class="step"><div class="n"><svg class="i" viewBox="0 0 24 24"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></div><div><b>Vieni a leggerlo</b><p>Passa al Circolo Ricreazione, prendi il libro e goditelo con calma.</p></div></div>
+<div class="wrap">
+  <div class="quick">
+    <div class="q"><span class="ic" style="background:var(--green)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Orari</b><span>Sab 17–19:30 · Dom 9–12 e 17–19:30<br>Chiuso nei giorni con eventi</span></div></div>
+    <div class="q"><span class="ic" style="background:var(--terra)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h5M7 14h3"/><circle cx="16.5" cy="12" r="2"/></svg></span><div><b>Per i soci ARCI</b><span>Tessera 10 € al banco,<br>valida fino al 30 settembre</span></div></div>
+    <div class="q"><span class="ic" style="background:var(--gold)"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Prenotazioni</b><span><a href="tel:+393493602728">349 360 2728</a><br>o con il modulo online</span></div></div>
   </div>
-</main>
-<footer>Biblioteca del Circolo Ricreazione · ARCI Nuovi Sentieri per Medicina APS</footer>
 
-<dialog id="dlg"></dialog>
+  <section id="servizi">
+    <div class="eyebrow" style="color:var(--terra)">Cosa trovi al circolo</div>
+    <h2>Quattro buone ragioni per passare</h2>
+    <div class="svc">
+      <div class="s"><span class="ic" style="background:#7a5c2e"><svg class="i" viewBox="0 0 24 24"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span><b>Il bar</b><p>Caffè, aperitivi e due chiacchiere. Riservato ai soci ARCI.</p></div>
+      <a class="s" href="#serate"><span class="ic" style="background:var(--terra)"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><b>Le serate</b><p>Cene a tema, pizza, musica dal vivo e presentazioni di libri.</p><small>Vedi le serate →</small></a>
+      <a class="s" href="biblioteca/"><span class="ic" style="background:var(--green2)"><svg class="i" viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span><b>La biblioteca</b><p>Libri da leggere al circolo o da portare a casa. Sfoglia il catalogo online.</p><small>Apri il catalogo →</small></a>
+      <div class="s"><span class="ic" style="background:#33607f"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M8.5 9.5a5 5 0 0 1 7 0M10.5 11.5a2 2 0 0 1 3 0"/></svg></span><b>Spazio di lavoro</b><p>Un tavolo e il wifi per chi lavora o studia lontano da casa.</p></div>
+    </div>
+  </section>
+
+  <section id="serate">
+    <div class="eyebrow" style="color:var(--terra)">Serate</div>
+    <h2>Si mangia, si ascolta, si sta insieme</h2>
+    <p class="lead">Le cene si prenotano e si pagano al circolo la sera stessa. Nei giorni di evento il circolo apre solo per la serata.</p>
+    <div id="eventi"></div>
+    <div class="book-band"><div><b>Prenota la tua cena</b><br><span style="font-size:.9rem;color:#c9d5ce">Con il modulo online o con una telefonata.</span></div>
+      <a class="btn terra" href="https://docs.google.com/forms/d/e/1FAIpQLSe4m_MmCjZU3Dej61is_yYzBe9yE-8Q01MbaTyHTN2hCnVr8A/viewform" target="_blank" rel="noopener">Modulo di prenotazione</a>
+      <a class="btn light" href="tel:+393493602728">349 360 2728</a></div>
+    <p style="margin:26px 0 0;font-weight:600">Le serate che abbiamo fatto</p>
+    <div class="past" id="passate"></div>
+  </section>
+
+  <section id="circolo">
+    <div class="split">
+      <div>
+        <div class="eyebrow" style="color:var(--terra)">Il circolo</div>
+        <h2>Una scuola che riapre per il paese</h2>
+        <p class="lead">Il Circolo Ricreazione è stato inaugurato il 12 aprile 2026 nell'ex scuola di Medicina. Lo gestiscono i volontari di ARCI Nuovi Sentieri per Medicina APS ed è pensato per incontrarsi, leggere, condividere un pasto e fare cultura.</p>
+        <div class="facts">
+          <div class="fact"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Sabato</b> 17:00–19:30<br><b>Domenica</b> 9:00–12:00 e 17:00–19:30<br><span style="color:var(--muted);font-size:.88rem">Chiuso nei giorni con eventi in programma</span></div></div>
+          <div class="fact"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div>Via di Medicina 26, loc. Medicina<br>51017 Pescia (PT)</div></div>
+        </div>
+      </div>
+      <div class="tessera">
+        <div class="eyebrow" style="color:#ffe1c9">Tessera ARCI</div>
+        <div class="p">10 €</div>
+        <div style="opacity:.9">Si fa al banco, in un minuto.</div>
+        <ul><li>Valida fino al 30 settembre dell'anno successivo</li><li>Porta un documento d'identità</li><li>Ti apre il bar, le serate e tutti i circoli ARCI</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="biblioteca">
+    <div class="lib">
+      <div class="eyebrow" style="color:var(--terra)">Biblioteca</div>
+      <h2>Scegli il libro, leggilo al circolo</h2>
+      <p class="lead">Tutti i titoli con copertina e trama, divisi per sezioni, più gli approfondimenti con i commenti da ascoltare.</p>
+      <div class="shelf" id="shelf"></div>
+      <a class="btn green" href="biblioteca/"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Sfoglia il catalogo</a>
+    </div>
+  </section>
+
+  <section id="progetto">
+    <div class="eyebrow" style="color:var(--terra)">Il progetto</div>
+    <h2>Dalla vecchia scuola a un centro per la comunità</h2>
+    <p class="lead">L'associazione vuole trasformare l'ex scuola di Medicina in un centro polifunzionale: un presidio sociale per chi ci vive e una porta sulla montagna per chi arriva, in rete con le associazioni del territorio.</p>
+    <div class="pillars">
+      <div class="pl" style="background:#33607f"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>Innovazione digitale</b><p>Connessione veloce, coworking e corsi di assistenza digitale per gli anziani.</p></div>
+      <div class="pl" style="background:#7a5c2e"><svg class="i" viewBox="0 0 24 24"><path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7zM2 11h20M9 3c0 2 1 2 1 4M14 3c0 2 1 2 1 4"/></svg><b>Sapori della montagna</b><p>Un punto ristoro ed eventi che valorizzano i prodotti tipici.</p></div>
+      <div class="pl" style="background:var(--terra)"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><b>Cultura</b><p>Mostre, teatro, concerti, presentazioni di libri e cinema d'autore con la rete UCCA.</p></div>
+      <div class="pl" style="background:var(--green2)"><svg class="i" viewBox="0 0 24 24"><path d="M2 20c3-5 6-6 9-3 3-5 7-5 11 3zM17 15V5M17 5c-1.5 3-1.5 6 0 10 1.5-4 1.5-7 0-10"/></svg><b>Ambiente e sentieri</b><p>Tutela del territorio e un punto informativo per trekking, con CAI e Pro Loco.</p></div>
+    </div>
+    <details class="more"><summary>Cosa ospiterà il centro</summary>
+      <ul><li>Circolo ricreativo per giochi, lettura e incontro</li><li>Biblioteca gratuita, esposizioni di reperti, strumenti e mostre fotografiche</li><li>Sala riunioni attrezzata per gruppi di lavoro, corsi e formazione</li><li>Postazioni di coworking e servizi digitali</li><li>Punto informativo sui sentieri, in collaborazione con CAI e Pro Loco</li><li>Integrazione con le strutture ricettive di Medicina, nell'idea di albergo diffuso</li><li>Collegamento con la rete ARCI di Pistoia e i circoli delle Castella della Valleriana</li></ul>
+    </details>
+  </section>
+
+  <section id="sostienici">
+    <div class="eyebrow" style="color:var(--terra)">Sostienici</div>
+    <h2>Dai una mano al circolo</h2>
+    <p class="lead">Le donazioni coprono le spese di avvio e gestione, migliorano gli spazi e fanno nascere nuove attività aperte a tutto il paese.</p>
+    <div class="give">
+      <div class="g"><h3><svg class="i" viewBox="0 0 24 24" style="color:var(--terra)"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>Donazione libera</h3>
+        <div style="font-size:.9rem;color:var(--ink2)">Bonifico intestato ad <b>Arci Nuovi Sentieri per Medicina APS</b></div>
+        <div class="iban"><span id="iban">IT02G0835824900000000781836</span><button onclick="navigator.clipboard.writeText(document.getElementById('iban').textContent);this.textContent='Copiato ✓'">Copia</button></div>
+        <div style="font-size:.88rem;color:var(--muted)">Causale: <i>Donazione per Circolo Ricreazione</i></div></div>
+      <div class="g"><h3><svg class="i" viewBox="0 0 24 24" style="color:var(--terra)"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>5×1000</h3>
+        <div style="font-size:.93rem;color:var(--ink2)">Nella dichiarazione dei redditi puoi destinare il tuo 5×1000 all'associazione. A te non costa nulla.</div>
+        <div class="uses"><span>Allestimento spazi</span><span>Attività culturali e sociali</span><span>Libri per la biblioteca</span><span>Iniziative per la comunità</span></div></div>
+    </div>
+  </section>
+
+  <section id="contatti">
+    <div class="eyebrow" style="color:var(--terra)">Contatti</div>
+    <h2>Vieni a trovarci</h2>
+    <div class="contact">
+      <div class="clist">
+        <a class="c" href="https://www.google.com/maps/search/?api=1&query=43.942483,10.677738" target="_blank" rel="noopener"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Indirizzo</small>Via di Medicina 26, loc. Medicina, 51017 Pescia (PT)</div></a>
+        <a class="c" href="tel:+393493602728"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>Telefono e prenotazioni</small>349 360 2728</div></a>
+        <a class="c" href="mailto:info@arcimedicina.it"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>Email</small>info@arcimedicina.it</div></a>
+        <a class="c" href="https://www.facebook.com/medicinaarci" target="_blank" rel="noopener"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H7v3h2v8h3v-8h2.5l.5-3h-3V7a1 1 0 0 1 1-1h2z"/></svg></span><div><small>Facebook</small>medicinaarci</div></a>
+        <a class="c" href="https://www.instagram.com/arci.medicina" target="_blank" rel="noopener"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></span><div><small>Instagram</small>arci.medicina</div></a>
+      </div>
+      <div class="map"><iframe title="Mappa" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=10.668%2C43.936%2C10.688%2C43.949&layer=mapnik&marker=43.942483%2C10.677738"></iframe></div>
+    </div>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <div><b>Circolo Ricreazione · ARCI Medicina</b><br>ARCI Nuovi Sentieri per Medicina APS · Via di Medicina 26, Pescia (PT)</div>
+  <div class="soc"><a href="https://www.facebook.com/medicinaarci" aria-label="Facebook" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H7v3h2v8h3v-8h2.5l.5-3h-3V7a1 1 0 0 1 1-1h2z"/></svg></a><a href="https://www.instagram.com/arci.medicina" aria-label="Instagram" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="mailto:info@arcimedicina.it" aria-label="Email"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div>
+</div></footer>
 
 <script>
-const IC={
- "Narrativa italiana":'<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>',
- "Narrativa straniera":'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
- "Gialli e thriller":'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l6 6"/>',
- "Fantasy e fantascienza":'<path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4zM19 3v4M17 5h4"/>',
- "Storia":'<path d="M3 21h18M4 10h16M12 3l9 5H3zM6 10v8M10 10v8M14 10v8M18 10v8"/>',
- "Toscana e territorio":'<path d="M2 20c3-5 6-6 9-3 3-5 7-5 11 3zM17 15V5M17 5c-1.5 3-1.5 6 0 10 1.5-4 1.5-7 0-10"/>',
- "Saggistica":'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3"/>',
- "Biografie":'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
- "Cucina":'<path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7zM2 11h20M9 3c0 2 1 2 1 4M14 3c0 2 1 2 1 4"/>',
- "Ragazzi":'<path d="M12 3a5 6 0 0 1 5 6c0 4-3 6.5-5 6.5S7 13 7 9a5 6 0 0 1 5-6zM12 15.5l-1 1.5h2zM12 17c0 2-2 2-2 4"/>',
- "Fumetti":'<path d="M4 4h16v11H9l-5 4zM8 9h8M8 12h5"/>',
- "Poesia":'<path d="M20 4C12 4 6 10 6 18l-2 2M6 18c8 0 14-6 14-14M10 14l5-5"/>'};
-const COL={"Narrativa italiana":"#1f5a4c","Narrativa straniera":"#33607f","Gialli e thriller":"#2a2a33","Fantasy e fantascienza":"#5b4b8a","Storia":"#8a5a2b","Toscana e territorio":"#6b7d3a","Saggistica":"#b5532f","Biografie":"#7d4060","Cucina":"#c0782a","Ragazzi":"#d0663f","Fumetti":"#2f7f8f","Poesia":"#8b3a4f"};
-const SEZIONI=Object.keys(IC);
-const ICUFFIE='<path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
-function player(u){
-  if(!u)return"";u=u.trim();let m;
-  if(/\.(mp3|m4a|ogg|wav|aac)(\?|$)/i.test(u))return `<audio controls preload="none" src="${esc(u)}"></audio>`;
-  if(m=u.match(/open\.spotify\.com\/(episode|show|track)\/([A-Za-z0-9]+)/))return `<iframe src="https://open.spotify.com/embed/${m[1]}/${m[2]}" height="152" allow="encrypted-media" loading="lazy"></iframe>`;
-  if(/soundcloud\.com\//.test(u))return `<iframe height="166" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(u)}&color=%23b5532f" loading="lazy"></iframe>`;
-  if(m=u.match(/spreaker\.com\/(?:episode|show)\/[^\s]*?(\d{5,})/))return `<iframe height="200" src="https://widget.spreaker.com/player?episode_id=${m[1]}&theme=light" loading="lazy"></iframe>`;
-  if(m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/))return `<iframe height="200" src="https://www.youtube-nocookie.com/embed/${m[1]}" allowfullscreen loading="lazy"></iframe>`;
-  return `<a class="ascolta" href="${esc(u)}" target="_blank" rel="noopener">${svg('<path d="M6 4l14 8-14 8z"/>')}Ascolta il commento</a>`;
-}
-const svg=(p,c="i")=>`<svg class="${c}" viewBox="0 0 24 24">${p}</svg>`;
-const DEMO=[
- ["9788804668237","I promessi sposi","Alessandro Manzoni","Narrativa italiana","1840"],["9788817154871","Le avventure di Pinocchio","Carlo Collodi","Ragazzi","1883"],
- ["9788845292613","Il nome della rosa","Umberto Eco","Gialli e thriller","1980"],["9788806219352","Se questo è un uomo","Primo Levi","Biografie","1947"],
- ["9788807900051","Il Gattopardo","Giuseppe Tomasi di Lampedusa","Narrativa italiana","1958"],["9788804719939","Cent'anni di solitudine","Gabriel García Márquez","Narrativa straniera","1967"],
- ["9788845210273","Il Signore degli Anelli","J.R.R. Tolkien","Fantasy e fantascienza","1954"],["9788809766327","La scienza in cucina","Pellegrino Artusi","Cucina","1891"],
- ["9788817106405","Storia d'Italia","Indro Montanelli","Storia","1965"],["9788806207618","Le città invisibili","Italo Calvino","Narrativa italiana","1972"],
- ["9788804492948","1984","George Orwell","Narrativa straniera","1949"],["9788807883552","Ossi di seppia","Eugenio Montale","Poesia","1925"],
- ["9788833570990","Corto Maltese. Una ballata del mare salato","Hugo Pratt","Fumetti","1967"],["9788800000001","Guida alla Valleriana","Autori vari","Toscana e territorio","2010"]
-].map(([isbn,titolo,autori,sezione,anno],i)=>({isbn,titolo,autori,sezione,anno,demo:1,aggiunto:"2026-11-"+String(10+i).padStart(2,"0"),descrizione:"Scheda di esempio: quando inserirai i libri veri qui comparirà la trama recuperata dall'ISBN."}));
-DEMO[4].approfondimento={titolo:"Perché leggere il Gattopardo oggi",curatore:"Alessandro",testo:"Scheda di esempio. Qui va il testo di accompagnamento al commento audio: un'introduzione, qualche curiosità, cosa notare durante la lettura.",immagini:[],audio:""};
-let libri=[],sez="Tutte",demo=false;
-const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const col=s=>COL[s]||"#1f3d33";
-
-function phHTML(b){return `<div class="ph" style="background:linear-gradient(160deg,${col(b.sezione)},${col(b.sezione)}cc)"><div class="orn"></div><div class="pt">${esc(b.titolo)}</div><div class="pa">${esc((b.autori||"").split(",")[0])}</div></div>`}
-function cover(b,tag=true){
-  const inner=b.copertina?`<img loading="lazy" src="${esc(b.copertina)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{innerHTML:phHTML(libri.find(x=>x.isbn==='${esc(b.isbn)}')||{})}).firstChild)">`:phHTML(b);
-  return `<div class="cv" style="--c:${col(b.sezione)}">${tag&&IC[b.sezione]?`<span class="tag">${svg(IC[b.sezione])}</span>`:""}${tag&&b.approfondimento?`<span class="ribbon" title="Approfondimento">${svg(ICUFFIE)}</span>`:""}${inner}</div>`}
-function card(b){return `<button class="book" data-i="${esc(b.isbn)}">${cover(b)}<div class="t">${esc(b.titolo)}</div><div class="a">${esc(b.autori)}</div></button>`}
-
-/* ---------- catalogo pubblico ---------- */
-async function carica(){
-  try{const r=await fetch("libri.json?"+Date.now());libri=r.ok?await r.json():[]}catch(e){libri=[]}
-  if(!libri.length&&location.hash!=="#admin"){libri=DEMO;demo=true}
-  disegna();
-}
-function disegna(){
-  const conta=s=>libri.filter(b=>b.sezione===s).length;
-  $("#nLibri").textContent=libri.length;
-  $("#nAutori").textContent=new Set(libri.map(b=>b.autori)).size;
-  $("#nSez").textContent=SEZIONI.filter(conta).length;
-  $("#sezioni").innerHTML=`<button class="cat all ${sez==="Tutte"?"on":""}" data-s="Tutte" style="--c:#1f2a24"><span class="ic">${svg('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>')}</span><div><b>Tutti i libri</b><br><small>${libri.length} titoli</small></div></button>`+
-    SEZIONI.map(s=>`<button class="cat ${s===sez?"on":""}" data-s="${esc(s)}" style="--c:${col(s)}"><span class="ic">${svg(IC[s])}</span><div><b>${esc(s)}</b><br><small>${conta(s)} ${conta(s)===1?"titolo":"titoli"}</small></div></button>`).join("");
-  const aps=libri.filter(b=>b.approfondimento);$("#apBox").hidden=!aps.length;
-  $("#apRow").innerHTML=aps.map(b=>{const a=b.approfondimento;return `<button class="ap book" data-i="${esc(b.isbn)}" style="--c:${col(b.sezione)}"><div class="img">${a.immagini?.[0]?`<img src="${esc(a.immagini[0])}" alt="">`:cover(b,false)}<span class="badge">${svg(ICUFFIE)}${a.audio?"Ascolta":"Leggi"}</span></div><div class="tx"><b>${esc(a.titolo||b.titolo)}</b><small>${esc(b.titolo)} · ${esc(b.autori)}${a.curatore?" — a cura di "+esc(a.curatore):""}</small></div></button>`}).join("");
-  const rec=[...libri].sort((a,b)=>(b.aggiunto||"").localeCompare(a.aggiunto||"")).slice(0,10);
-  $("#novitaBox").hidden=!rec.length;$("#novita").innerHTML=rec.map(card).join("");
-  const q=$("#q").value.trim().toLowerCase(),o=$("#ord").value;
-  const lista=libri.filter(b=>(sez==="Tutte"||b.sezione===sez)&&(!q||[b.titolo,b.autori,b.editore,b.sezione,...(b.etichette||[])].join(" ").toLowerCase().includes(q)))
-    .sort((a,b)=>o==="n"?(b.aggiunto||"").localeCompare(a.aggiunto||""):o==="a"?(a.autori||"").localeCompare(b.autori||"","it"):a.titolo.localeCompare(b.titolo,"it"));
-  $("#filtro").innerHTML=sez==="Tutte"?"":`<button class="pill" style="--c:${col(sez)}" data-s="Tutte">${svg(IC[sez])} ${esc(sez)} ${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button>`;
-  $("#count").textContent=lista.length+(lista.length===1?" libro":" libri")+(q?` per «${$("#q").value.trim()}»`:"")+(demo?" · titoli di esempio":"");
-  $("#grid").innerHTML=lista.length?lista.map(card).join(""):`<div class="empty">${svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6"/>')}<p>Nessun libro trovato.<br>Prova con un'altra parola o un'altra sezione.</p></div>`;
-}
-document.addEventListener("click",e=>{
-  const s=e.target.closest("[data-s]");if(s){sez=s.dataset.s;disegna();if(s.classList.contains("cat"))$("#catalogo").scrollIntoView();return}
-  const el=e.target.closest(".book");if(el)apri(libri.find(x=>x.isbn===el.dataset.i));
-});
-$("#q").oninput=()=>{disegna()};
-$("#q").onkeydown=e=>{if(e.key==="Enter")$("#catalogo").scrollIntoView()};
-$("#ord").onchange=disegna;
-function apri(b){
-  const f=[[b.anno,'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],[b.editore,'<path d="M4 20V8l8-5 8 5v12zM9 20v-6h6v6"/>'],[b.posizione&&"Scaffale "+b.posizione,'<path d="M3 6h18M3 12h18M3 18h18M6 3v18M18 3v18"/>'],[b.isbn&&"ISBN "+b.isbn,'<path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12"/>']].filter(x=>x[0]);
-  $("#dlg").innerHTML=`<div class="dh" style="--c:${col(b.sezione)}">${cover(b,false)}<div class="who"><span class="s">${svg(IC[b.sezione]||"")} ${esc(b.sezione)}</span><h3>${esc(b.titolo)}</h3><div>${esc(b.autori)}</div></div><button class="close" onclick="dlg.close()" aria-label="Chiudi">${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
-  <div class="db"><div class="facts">${f.map(([t,p])=>`<span class="fact">${svg(p)}${esc(t)}</span>`).join("")}</div><div class="desc">${esc(b.descrizione||"")}</div></div>
-  ${b.approfondimento?(a=>`<div class="apbox"><div class="hd">${svg(ICUFFIE)}<div><b>${esc(a.titolo||"Approfondimento")}</b>${a.curatore?`<small>a cura di ${esc(a.curatore)}</small>`:""}</div></div>
-   ${a.immagini?.length?`<div class="gal ${a.immagini.length===1?"uno":""}">${a.immagini.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>`:""}
-   ${a.audio?`<div class="player">${player(a.audio)}</div>`:""}
-   ${a.testo?`<div class="tt">${esc(a.testo)}</div>`:`<div style="height:16px"></div>`}</div>`)(b.approfondimento):""}
-  <div class="cta">${svg('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}<div><b>Ti aspetta al Circolo Ricreazione.</b><br>Passa a trovarci e leggilo con calma, qui da noi.</div></div>`;
-  dlg.showModal()}
-dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-</script>
-<script>
-/* ---------- classificazione automatica ---------- */
-function classifica(info){
-  const dewey=parseFloat((info.dewey||"").replace(/[^\d.]/g,""));
-  const t=[...(info.categorie||[]),...(info.etichette||[])].join(" | ").toLowerCase();
-  const has=re=>re.test(t);
-  if(has(/juvenile|children|young adult|ragazzi|bambini/))return"Ragazzi";
-  if(has(/comic|graphic novel|fumett|manga/)||(dewey>=741.5&&dewey<741.6))return"Fumetti";
-  if(has(/tuscany|toscana|pescia|valleriana|firenze|florence|lucca|pistoia|siena|pisa/))return"Toscana e territorio";
-  if(has(/cook|cucina|ricett|gastronom/)||(dewey>=641&&dewey<642))return"Cucina";
-  if(has(/detective|mystery|thriller|crime|giall|noir|polizies/))return"Gialli e thriller";
-  if(has(/fantasy|science fiction|fantascienza|fantastic/))return"Fantasy e fantascienza";
-  if(has(/poetry|poesia|poems|poesie/))return"Poesia";
-  if(has(/biograph|autobiograph|memoir/)||(dewey>=920&&dewey<930))return"Biografie";
-  if(has(/history|storia|histoire/)||(dewey>=900&&dewey<1000))return"Storia";
-  if(has(/italian (fiction|literature)|narrativa italiana|letteratura italiana/)||(dewey>=850&&dewey<860))return"Narrativa italiana";
-  if(has(/fiction|narrativa|novel|romanz|literature|letteratura/)||(dewey>=800&&dewey<900))return info.lingua==="it"&&!has(/translat|tradu/)&&info.italiano?"Narrativa italiana":"Narrativa straniera";
-  return"Saggistica";
-}
-async function cercaIsbn(isbn){
-  const out={isbn,categorie:[],etichette:[]};
-  const [g,o]=await Promise.allSettled([
-    fetch(`https://www.googleapis.com/books/v1/volumes?q=isbn:${isbn}`).then(r=>r.json()),
-    fetch(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`).then(r=>r.json())]);
-  const v=g.value?.items?.[0]?.volumeInfo;
-  if(v){Object.assign(out,{titolo:v.title+(v.subtitle?": "+v.subtitle:""),autori:(v.authors||[]).join(", "),editore:v.publisher,anno:(v.publishedDate||"").slice(0,4),descrizione:v.description,lingua:v.language,copertina:(v.imageLinks?.thumbnail||"").replace("http:","https:").replace("&edge=curl","")});out.categorie.push(...(v.categories||[]))}
-  const ol=o.value?.["ISBN:"+isbn];
-  if(ol){out.titolo||=ol.title;out.autori||=(ol.authors||[]).map(a=>a.name).join(", ");out.editore||=ol.publishers?.[0]?.name;out.anno||=(ol.publish_date||"").match(/\d{4}/)?.[0];
-    out.etichette=(ol.subjects||[]).map(s=>s.name).slice(0,12);out.dewey=ol.classifications?.dewey_decimal_class?.[0];if(!out.copertina&&ol.cover)out.copertina=ol.cover.medium||ol.cover.large}
-  if(!out.titolo)return null;
-  out.sezione=classifica(out);return out;
-}
-
-/* ---------- GitHub API ---------- */
-let tokenSbloccato="";
-const cfgRaw=()=>JSON.parse(localStorage.getItem("bibcfg")||"{}");
-const cfg=()=>({...cfgRaw(),token:tokenSbloccato});
-const _b=u=>btoa(String.fromCharCode(...new Uint8Array(u))),_u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function chiave(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
-  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
-async function cifra(token,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
-  const d=await crypto.subtle.encrypt({name:"AES-GCM",iv},await chiave(pw,salt),new TextEncoder().encode(token));return {salt:_b(salt),iv:_b(iv),data:_b(d)}}
-async function decifra(e,pw){const d=await crypto.subtle.decrypt({name:"AES-GCM",iv:_u(e.iv)},await chiave(pw,_u(e.salt)),_u(e.data));return new TextDecoder().decode(d)}
-async function gh(path,opt={}){const c=cfg();
-  const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${path}`+(opt.method?"":`?ref=${c.branch||"main"}`),{...opt,headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json"}});
-  if(r.status===404&&!opt.method)return null;if(!r.ok)throw new Error("GitHub "+r.status+": "+(await r.text()).slice(0,120));return r.json()}
-const b64=s=>btoa(unescape(encodeURIComponent(s)));
-const unb64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
-let shaLibri=null;
-async function leggiLibri(){const f=await gh("libri.json");shaLibri=f?.sha||null;return f?JSON.parse(unb64(f.content)):[]}
-async function scriviLibri(lista,msg){
-  const r=await gh("libri.json",{method:"PUT",body:JSON.stringify({message:msg,content:b64(JSON.stringify(lista,null,1)),sha:shaLibri||undefined,branch:cfg().branch||"main"})});
-  shaLibri=r.content.sha}
-async function caricaFoto(isbn,dataUrl){
-  const p=`copertine/${isbn}.jpg`;const ex=await gh(p);
-  await gh(p,{method:"PUT",body:JSON.stringify({message:"Copertina "+isbn,content:dataUrl.split(",")[1],sha:ex?.sha,branch:cfg().branch||"main"})});return p}
-
-/* ---------- area admin (index.html#admin) ---------- */
-let fotoData=null,corrente=null;
-function adminUI(){
-  const raw=cfgRaw();
-  if(raw.enc&&!tokenSbloccato){
-    const a=$("#admin");a.hidden=false;$("#sezioni").style.marginTop="18px";
-    a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v8</span></h2>
-    <div class="adm" style="max-width:420px"><h3><span class="ic">${svg('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')}</span>Area riservata</h3>
-    <label>Password</label><input id="pw" type="password" autocomplete="current-password">
-    <button class="btn" id="sblocca">${svg('<path d="M5 12h14M13 6l6 6-6 6"/>')}Entra</button>
-    <div id="msg"></div>
-    <p class="sub" style="margin-top:16px">Password dimenticata? <a href="#" id="reset" style="color:var(--terra)">Ricollega GitHub</a> con un nuovo token.</p></div>`;
-    const go=async()=>{try{tokenSbloccato=await decifra(raw.enc,$("#pw").value);adminUI()}catch(e){msg("❌ Password sbagliata.")}};
-    $("#sblocca").onclick=go;$("#pw").onkeydown=e=>{if(e.key==="Enter")go()};$("#pw").focus();
-    $("#reset").onclick=e=>{e.preventDefault();if(confirm("Cancello il collegamento salvato su questo telefono. Dovrai incollare di nuovo un token. Procedo?")){localStorage.setItem("bibcfg",JSON.stringify({owner:raw.owner,repo:raw.repo,branch:"main"}));adminUI()}};
-    return;
-  }
-  if(raw.token&&!raw.enc&&!tokenSbloccato)tokenSbloccato=raw.token; // vecchio salvataggio in chiaro: da proteggere
-  const c=cfg();const a=$("#admin");a.hidden=false;$("#sezioni").style.marginTop="18px";
-  const H=(p,t,sub)=>`<h3><span class="ic">${svg(p)}</span>${t}</h3>${sub?`<p class="sub" style="margin:0">${sub}</p>`:""}`;
-  a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v8</span></h2>
-  <div class="adm">${H('<path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',"Collegamento a GitHub",c.token?"✓ Collegato a "+esc(c.owner+"/"+c.repo):"Da fare una sola volta su questo dispositivo.")}
-   <details ${c.token&&cfgRaw().enc?"":"open"}><summary class="sub" style="cursor:pointer;margin-top:10px">Impostazioni</summary>
-   <div class="row"><div><label>Utente GitHub</label><input id="cOwner" value="${esc(c.owner||"AlessandroVicini")}"></div><div><label>Repository</label><input id="cRepo" value="${esc(c.repo||"biblioteca-ricreazione")}"></div></div>
-   <label>Token (resta solo su questo dispositivo)</label><input id="cToken" type="password" value="${esc(c.token||"")}">
-   <div class="row"><div><label>Scegli una password</label><input id="cPw" type="password" autocomplete="new-password"></div><div><label>Ripetila</label><input id="cPw2" type="password" autocomplete="new-password"></div></div>
-   <button class="btn ghost" id="cSave">${svg('<path d="M5 12l5 5L20 7"/>')}Salva collegamento</button></details></div>
-  <div class="adm">${H('<path d="M12 5v14M5 12h14"/>',"Aggiungi un libro","Scrivi o inquadra l'ISBN: al resto pensa l'app.")}
-   <div class="row" style="margin-top:14px"><input id="isbn" inputmode="numeric" placeholder="ISBN · 978…"><button class="btn" style="margin:0;flex:none" id="cerca">${svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}Cerca</button><button class="btn terra" style="margin:0;flex:none" id="scan" aria-label="Scansiona">${svg('<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 8v8M10 8v8M13 8v8M17 8v8"/>')}</button></div>
-   <label class="btn ghost" style="width:100%;margin-top:10px">${svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}Foto del codice a barre<input id="fCod" type="file" accept="image/*" capture="environment" hidden></label>
-   <video id="vid" playsinline muted></video>
-   <div id="form" hidden>
-    <div class="row"><div style="flex:0 0 96px"><label>Copertina</label><div id="anteprima"></div></div><div>
-    <label>Titolo</label><input id="fTit"><label>Autore/i</label><input id="fAut"></div></div>
-    <div class="row"><div><label>Editore</label><input id="fEd"></div><div style="flex:0 0 90px"><label>Anno</label><input id="fAnno"></div></div>
-    <div class="row"><div><label>Sezione · proposta in automatico</label><select id="fSez">${SEZIONI.map(s=>`<option>${s}</option>`).join("")}</select></div><div style="flex:0 0 110px"><label>Scaffale</label><input id="fPos" placeholder="es. B3"></div></div>
-    <label>Trama</label><textarea id="fDesc" rows="4"></textarea>
-    <label>Foto della copertina (facoltativa)</label><input id="fFoto" type="file" accept="image/*" capture="environment">
-    <button class="btn" id="salva">${svg('<path d="M5 12l5 5L20 7"/>')}Salva nel catalogo</button>
-   </div><div id="msg"></div></div>
-  <div class="adm" id="apEd" hidden></div>
-  <div class="adm">${H('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',"Libri in catalogo","Tocca 🎧 per creare o modificare l'approfondimento di un libro.")}<div class="alist" id="alist" style="margin-top:10px">—</div></div>`;
-  $("#cSave").onclick=async()=>{const t=$("#cToken").value.trim(),p=$("#cPw").value;
-    if(!t)return msg("Incolla il token.");if(p.length<6)return msg("La password deve avere almeno 6 caratteri.");if(p!==$("#cPw2").value)return msg("Le due password non coincidono.");
-    localStorage.setItem("bibcfg",JSON.stringify({owner:$("#cOwner").value.trim(),repo:$("#cRepo").value.trim(),branch:"main",enc:await cifra(t,p)}));
-    tokenSbloccato=t;msg("✅ Collegamento salvato e protetto da password.");aggiornaLista()};
-  if(cfgRaw().token&&!cfgRaw().enc)msg("⚠️ Il token è salvato senza protezione: scegli una password qui sopra e premi Salva collegamento.");
-  $("#cerca").onclick=()=>avvia($("#isbn").value);
-  $("#isbn").onkeydown=e=>{if(e.key==="Enter")avvia(e.target.value)};
-  $("#scan").onclick=scansiona;
-  $("#fCod").onchange=e=>fotoCodice(e.target.files[0]);
-  $("#fFoto").onchange=e=>riduci(e.target.files[0]);
-  $("#salva").onclick=salva;
-  if(c.token)aggiornaLista();
-}
-const msg=t=>{const m=document.getElementById("msg");if(m)m.innerHTML=t};
-async function avvia(v){
-  const isbn=v.replace(/[^\dX]/gi,"");if(isbn.length!==10&&isbn.length!==13)return msg("ISBN non valido.");
-  msg("Cerco…");fotoData=null;$("#anteprima").innerHTML="";$("#fFoto").value="";
-  const ex=libri.find(b=>b.isbn===isbn);
-  corrente=ex?{...ex}:(await cercaIsbn(isbn))||{isbn,titolo:"",sezione:"Saggistica",etichette:[]};
-  msg(ex?"Questo libro è già in catalogo: puoi modificarlo.":corrente.titolo?"Trovato! Controlla la sezione e salva.":"Non trovato online: compila a mano.");
-  $("#form").hidden=false;
-  $("#fTit").value=corrente.titolo||"";$("#fAut").value=corrente.autori||"";$("#fEd").value=corrente.editore||"";$("#fAnno").value=corrente.anno||"";
-  $("#fSez").value=corrente.sezione;$("#fPos").value=corrente.posizione||"";$("#fDesc").value=corrente.descrizione||"";
-  if(corrente.copertina)$("#anteprima").innerHTML=`<img class="cover" src="${esc(corrente.copertina)}">`;
-}
-function riduci(file){if(!file)return;const img=new Image();img.onload=()=>{const k=Math.min(1,700/Math.max(img.width,img.height));const cv=document.createElement("canvas");cv.width=img.width*k;cv.height=img.height*k;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);fotoData=cv.toDataURL("image/jpeg",.82);$("#anteprima").innerHTML=`<img class="cover" src="${fotoData}">`};img.src=URL.createObjectURL(file)}
-async function salva(){
-  if(!cfg().token)return msg("Prima salva il collegamento a GitHub.");
-  if(!$("#fTit").value.trim())return msg("Manca il titolo.");
-  $("#salva").disabled=true;msg("Salvo…");
-  try{
-    const lista=await leggiLibri();
-    const b={isbn:corrente.isbn,titolo:$("#fTit").value.trim(),autori:$("#fAut").value.trim(),editore:$("#fEd").value.trim(),anno:$("#fAnno").value.trim(),sezione:$("#fSez").value,posizione:$("#fPos").value.trim(),descrizione:$("#fDesc").value.trim(),etichette:corrente.etichette||[],copertina:corrente.copertina||"",aggiunto:corrente.aggiunto||new Date().toISOString().slice(0,10)};if(corrente.approfondimento)b.approfondimento=corrente.approfondimento;
-    if(fotoData)b.copertina=await caricaFoto(b.isbn,fotoData)+"?v="+Date.now();
-    const i=lista.findIndex(x=>x.isbn===b.isbn);i>=0?lista[i]=b:lista.push(b);
-    await scriviLibri(lista,(i>=0?"Modifica: ":"Aggiunto: ")+b.titolo);
-    libri=lista;disegna();mostraLista();
-    msg(`✅ «${esc(b.titolo)}» salvato. Sul sito pubblico compare entro 1-2 minuti.`);
-    $("#form").hidden=true;$("#isbn").value="";$("#isbn").focus();
-  }catch(e){msg("❌ "+esc(e.message))}
-  $("#salva").disabled=false;
-}
-let apImgs=[],apNuove=[];
-function editorAp(isbn){
-  const b=libri.find(x=>x.isbn===isbn),a=b.approfondimento||{};apImgs=[...(a.immagini||[])];apNuove=[];
-  const E=$("#apEd");E.hidden=false;
-  E.innerHTML=`<h3><span class="ic">${svg(ICUFFIE)}</span>Approfondimento</h3><p class="sub" style="margin:0">${esc(b.titolo)} · ${esc(b.autori)}</p>
-   <label>Titolo della scheda</label><input id="aTit" value="${esc(a.titolo||"")}" placeholder="es. Perché leggerlo oggi">
-   <label>A cura di</label><input id="aCur" value="${esc(a.curatore||"")}">
-   <label>Link all'audio (Spotify, Spreaker, SoundCloud, YouTube o file mp3)</label><input id="aAud" type="url" value="${esc(a.audio||"")}" placeholder="https://…">
-   <div id="aPrev" class="player" style="padding:10px 0 0"></div>
-   <label>Testo</label><textarea id="aTxt" rows="5">${esc(a.testo||"")}</textarea>
-   <label>Immagini</label><input id="aImg" type="file" accept="image/*" multiple><div class="apgrid" id="aGr"></div>
-   <div class="row"><button class="btn" id="aSalva">${svg('<path d="M5 12l5 5L20 7"/>')}Salva approfondimento</button>${b.approfondimento?`<button class="btn ghost" id="aDel" style="flex:0 0 auto">Elimina</button>`:""}<button class="btn ghost" id="aChiudi" style="flex:0 0 auto">Chiudi</button></div><div id="aMsg" class="sub" style="margin-top:10px"></div>`;
-  const gr=()=>{$("#aGr").innerHTML=[...apImgs.map((u,i)=>`<div><img src="${esc(u)}"><button data-x="o${i}">×</button></div>`),...apNuove.map((u,i)=>`<div><img src="${u}"><button data-x="n${i}">×</button></div>`)].join("")};gr();
-  $("#aGr").onclick=e=>{const x=e.target.dataset.x;if(!x)return;(x[0]==="o"?apImgs:apNuove).splice(+x.slice(1),1);gr()};
-  const pv=()=>$("#aPrev").innerHTML=player($("#aAud").value);pv();$("#aAud").oninput=pv;
-  $("#aImg").onchange=async e=>{for(const f of e.target.files)apNuove.push(await riduciImg(f,1400));e.target.value="";gr()};
-  $("#aChiudi").onclick=()=>{E.hidden=true};
-  if($("#aDel"))$("#aDel").onclick=async()=>{if(!confirm("Eliminare l'approfondimento?"))return;await salvaAp(isbn,null)};
-  $("#aSalva").onclick=async()=>{
-    const am=t=>$("#aMsg").innerHTML=t;$("#aSalva").disabled=true;
-    try{
-      const imgs=[...apImgs];
-      for(let i=0;i<apNuove.length;i++){am(`Carico immagine ${i+1} di ${apNuove.length}…`);const p=`approfondimenti/${isbn}-${Date.now()}-${i}.jpg`;
-        await gh(p,{method:"PUT",body:JSON.stringify({message:"Immagine approfondimento "+isbn,content:apNuove[i].split(",")[1],branch:cfg().branch||"main"})});imgs.push(p)}
-      am("Salvo la scheda…");
-      await salvaAp(isbn,{titolo:$("#aTit").value.trim(),curatore:$("#aCur").value.trim(),audio:$("#aAud").value.trim(),testo:$("#aTxt").value.trim(),immagini:imgs});
-    }catch(err){am("❌ "+esc(err.message))}
-    if($("#aSalva"))$("#aSalva").disabled=false;
-  };
-  E.scrollIntoView({behavior:"smooth"});
-}
-async function salvaAp(isbn,ap){
-  const lista=await leggiLibri();const b=lista.find(x=>x.isbn===isbn);
-  if(ap)b.approfondimento=ap;else delete b.approfondimento;
-  await scriviLibri(lista,(ap?"Approfondimento: ":"Rimosso approfondimento: ")+b.titolo);
-  libri=lista;disegna();mostraLista();$("#apEd").hidden=true;msg(`✅ Approfondimento ${ap?"salvato":"eliminato"} per «${esc(b.titolo)}». Online entro 1-2 minuti.`);$("#msg").scrollIntoView({behavior:"smooth"});
-}
-function riduciImg(file,max){return new Promise(ok=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const cv=document.createElement("canvas");cv.width=img.width*k;cv.height=img.height*k;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);ok(cv.toDataURL("image/jpeg",.82))};img.src=URL.createObjectURL(file)})}
-async function aggiornaLista(){try{libri=await leggiLibri();disegna();mostraLista()}catch(e){$("#alist").textContent="Errore: "+e.message}}
-function mostraLista(){
-  $("#alist").innerHTML=libri.length?[...libri].reverse().map(b=>`<div class="ai">${b.copertina?`<img src="${esc(b.copertina)}">`:""}<span><b>${esc(b.titolo)}</b><br>${esc(b.sezione)}</span><button data-ap="${b.isbn}" title="Approfondimento">${b.approfondimento?"🎧 ✓":"🎧"}</button><button data-e="${b.isbn}">Modifica</button><button data-d="${b.isbn}">Elimina</button></div>`).join(""):"Nessun libro ancora.";
-  $("#alist").onclick=async e=>{
-    if(e.target.dataset.ap)return editorAp(e.target.dataset.ap);
-    if(e.target.dataset.e){$("#isbn").value=e.target.dataset.e;avvia(e.target.dataset.e);scrollTo(0,0)}
-    if(e.target.dataset.d){const b=libri.find(x=>x.isbn===e.target.dataset.d);if(!confirm("Eliminare «"+b.titolo+"»?"))return;
-      try{const lista=(await leggiLibri()).filter(x=>x.isbn!==b.isbn);await scriviLibri(lista,"Rimosso: "+b.titolo);libri=lista;disegna();mostraLista()}catch(err){alert(err.message)}}};
-}
-let scanStop=null,detNat=null,zx=null;
-async function rilevatori(){
-  if(!detNat&&"BarcodeDetector" in window){try{if((await BarcodeDetector.getSupportedFormats()).includes("ean_13"))detNat=new BarcodeDetector({formats:["ean_13","upc_a"]})}catch(e){}}
-  if(!zx){try{zx=await import("./lib/zx.js")}catch(e){}}
-  if(!detNat&&!zx)throw new Error("lettore di codici non caricato");
-}
-let altroCodice=false;
-const isIsbn=v=>{const c=String(v||"").replace(/\D/g,"");return /^97[89]\d{10}$/.test(c)?c:null};
-async function leggiCodice(cv){
-  if(detNat){try{for(const x of await detNat.detect(cv)){const c=isIsbn(x.rawValue);if(c)return c;if(x.rawValue)altroCodice=true}}catch(e){}}
-  if(zx){try{for(const t of await zx.leggi(cv.getContext("2d").getImageData(0,0,cv.width,cv.height))){const c=isIsbn(t);if(c)return c;altroCodice=true}}catch(e){}}
-  return null;
-}
-
-function isbnValido(c){
-  if(/^97[89]\d{10}$/.test(c)){let s=0;for(let i=0;i<12;i++)s+=+c[i]*(i%2?3:1);return (10-s%10)%10===+c[12]}
-  if(/^\d{9}[\dX]$/.test(c)){let s=0;for(let i=0;i<10;i++)s+=(c[i]==="X"?10:+c[i])*(10-i);return s%11===0}
-  return false}
-let ocrWorker=null;
-async function ocrIsbn(cv){
-  if(!window.Tesseract)await new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="lib/ocr/tesseract.min.js";sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)});
-  if(!ocrWorker){const base=new URL("lib/ocr/",location.href).href;
-    ocrWorker=await Tesseract.createWorker("eng",1,{workerPath:base+"worker.min.js",corePath:base+"core/",langPath:base+"lang"});await ocrWorker.setParameters({tessedit_pageseg_mode:"6"});}
-  const {data}=await ocrWorker.recognize(cv);
-  const txt=(data.text||"").toUpperCase().replace(/[OQ]/g,"0").replace(/[IL|]/g,m=>m);
-  const cand=[...txt.matchAll(/(97[89][\d\s\-–]{10,18}|\d[\d\s\-–]{8,14}[\dX])/g)].map(m=>m[0].replace(/[^\dX]/g,""));
-  for(const c of cand){if(c.length>=13){const k=c.slice(0,13);if(isbnValido(k))return k}if(c.length===10&&isbnValido(c))return c}
-  return null}
-function trovato(c){if(scanStop)scanStop();if(navigator.vibrate)navigator.vibrate(80);$("#isbn").value=c;avvia(c)}
-async function scansiona(){
-  if(scanStop){scanStop();return msg("Scansione annullata.")}
-  const v=$("#vid");let st;
-  try{
-    msg("Avvio la fotocamera…");
-    await rilevatori();
-    st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:3840},height:{ideal:2160},advanced:[{focusMode:"continuous"}]},audio:false});
-    v.setAttribute("playsinline","");v.srcObject=st;v.style.display="block";await v.play();
-    const tr=st.getVideoTracks()[0];try{const cap=tr.getCapabilities?.()||{};const adv={};if(cap.focusMode?.includes("continuous"))adv.focusMode="continuous";if(cap.zoom)adv.zoom=Math.min(cap.zoom.max,2);if(Object.keys(adv).length)await tr.applyConstraints({advanced:[adv]})}catch(e){}
-    const ic=("ImageCapture" in window)?new ImageCapture(tr):null;
-    msg("Inquadra il codice a barre (10-15 cm), ben illuminato. Se non lo legge da solo <b>tocca l'immagine</b>: scatto una foto alla massima risoluzione e la analizzo. Ritocca 📷 per annullare.");
-    v.onclick=async()=>{
-      if(!scanStop)return;msg("Scatto alla massima risoluzione…");
-      let blob=null;try{if(ic)blob=await ic.takePhoto()}catch(e){}
-      if(!blob){const c2=document.createElement("canvas");c2.width=v.videoWidth;c2.height=v.videoHeight;c2.getContext("2d").drawImage(v,0,0);blob=await new Promise(r=>c2.toBlob(r,"image/jpeg",.95))}
-      scanStop();fotoCodice(blob);
-    };
-    let attivo=true,n=0;const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
-    scanStop=()=>{attivo=false;st.getTracks().forEach(t=>t.stop());v.style.display="none";scanStop=null};
-    const loop=async()=>{if(!attivo)return;
-      if(v.readyState>=2&&v.videoWidth){
-        n++;const W=v.videoWidth,H=v.videoHeight;
-        // alterna: fotogramma intero e fascia centrale ingrandita
-        if(n%2){cv.width=W;cv.height=H;cx.drawImage(v,0,0)}else{const w=W*.8,h=H*.4;cv.width=w;cv.height=h;cx.drawImage(v,(W-w)/2,(H-h)/2,w,h,0,0,w,h)}
-        altroCodice=false;const c=await leggiCodice(cv);if(c)return trovato(c);
-        if(altroCodice&&v.onclick)return v.onclick();
-      }
-      setTimeout(loop,120)};
-    loop();
-  }catch(e){
-    if(st)st.getTracks().forEach(t=>t.stop());v.style.display="none";scanStop=null;
-    msg(e.name==="NotAllowedError"?"❌ Permesso fotocamera negato: consentilo nelle impostazioni del browser per questo sito e riprova.":e.name==="NotFoundError"?"❌ Nessuna fotocamera trovata su questo dispositivo.":"❌ Scansione non disponibile ("+esc(e.message||e.name)+"). Usa Foto del codice o scrivi l'ISBN.");
-  }
-}
-async function fotoCodice(file){
-  if(!file)return;if(scanStop)scanStop();msg("Leggo il codice dalla foto…");
-  try{
-    await rilevatori();const bmp=await createImageBitmap(file);
-    const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
-    // tentativi: foto intera, ritagli centrali, poi versioni ridotte
-    const prove=[[1,3000],[.6,3000],[.4,3000],[1,2000],[.6,1400],[1,1200],[.6,900],[1,800]];
-    for(const [cr,max] of prove){
-      const sw=bmp.width*cr,sh=bmp.height*cr,k=Math.min(1,max/Math.max(sw,sh));
-      cv.width=Math.round(sw*k);cv.height=Math.round(sh*k);cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);
-      cx.drawImage(bmp,(bmp.width-sw)/2,(bmp.height-sh)/2,sw,sh,0,0,cv.width,cv.height);
-      const c=await leggiCodice(cv);if(c)return trovato(c);
-    }
-    msg("Il codice a barre non è un ISBN (alcuni editori stampano un codice prezzo). Leggo il numero ISBN scritto sulla copertina… la prima volta ci vuole qualche secondo.");
-    {const k=Math.min(1,3000/Math.max(bmp.width,bmp.height));cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cx.drawImage(bmp,0,0,cv.width,cv.height);
-     const zone=[];
-     if(zx){try{for(const r of await zx.leggiPos(cx.getImageData(0,0,cv.width,cv.height))){const P=r.pos;const xs=[P.topLeft.x,P.topRight.x,P.bottomLeft.x,P.bottomRight.x].map(v=>v/k),ys=[P.topLeft.y,P.topRight.y,P.bottomLeft.y,P.bottomRight.y].map(v=>v/k);
-       const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),w=x1-x0,h=Math.max(y1-y0,w*.3);
-       zone.push([x0-w*.25,y0-h*1.2,w*1.5,h*1.2],[x0-w*.25,y1,w*1.5,h*.8],[x0-w*.4,y0-h*1.5,w*1.8,h*3])}}catch(e){}}
-     zone.push([0,0,bmp.width,bmp.height]);
-     const c2=document.createElement("canvas"),g=c2.getContext("2d");
-     for(const [sx,sy,sw,sh] of zone){const z=Math.min(2,2400/Math.max(sw,sh));c2.width=Math.round(sw*z);c2.height=Math.round(sh*z);g.fillStyle="#fff";g.fillRect(0,0,c2.width,c2.height);g.filter="grayscale(1)";g.drawImage(bmp,sx,sy,sw,sh,0,0,c2.width,c2.height);g.filter="none";
-       const c=await ocrIsbn(c2);if(c)return trovato(c);}}
-    msg("❌ Non riesco a leggere il codice in questa foto. Riprova: codice al centro, ben a fuoco (tocca lo schermo per mettere a fuoco), senza riflessi. Oppure scrivi l'ISBN.");
-  }catch(e){msg("❌ Errore: "+esc(e.message))}
-  $("#fCod").value="";
-}
-
-
-if(location.hash==="#admin")adminUI();
-carica();
+const MESI=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+fetch("eventi.json?"+Date.now()).then(r=>r.json()).then(E=>{const ev=E.serate||[];
+  const oggi=new Date().toISOString().slice(0,10);
+  const prossimi=ev.filter(e=>e.data>=oggi).sort((a,b)=>a.data.localeCompare(b.data));
+  document.getElementById("eventi").innerHTML=prossimi.length?prossimi.map(e=>{const d=new Date(e.data+"T12:00");return `<div class="evcard"><div class="date"><b>${d.getDate()}</b><span>${MESI[d.getMonth()]}</span></div><div><h3>${esc(e.titolo)}</h3><p>${esc(e.descrizione||"")}${e.ora?" · ore "+esc(e.ora):""}</p></div>${e.prenota!==false?`<a class="btn terra" href="https://docs.google.com/forms/d/e/1FAIpQLSe4m_MmCjZU3Dej61is_yYzBe9yE-8Q01MbaTyHTN2hCnVr8A/viewform" target="_blank" rel="noopener">Prenota</a>`:""}</div>`}).join("")
+    :`<div class="noev"><svg class="i" viewBox="0 0 24 24" style="width:32px;height:32px;color:var(--terra)"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Nuove serate in arrivo.</b><br>Le annunciamo su <a href="https://www.facebook.com/medicinaarci" target="_blank" rel="noopener">Facebook</a> e <a href="https://www.instagram.com/arci.medicina" target="_blank" rel="noopener">Instagram</a>.</div></div>`;
+  document.getElementById("passate").innerHTML=[...ev.filter(e=>e.data<oggi).sort((a,b)=>b.data.localeCompare(a.data)).map(e=>e.titolo),...(E.passate||[])].map(t=>`<span>${esc(t)}</span>`).join("");
+}).catch(()=>{});
+const COL={"Narrativa italiana":"#1f5a4c","Narrativa straniera":"#33607f","Gialli e thriller":"#2a2a33","Fantasy e fantascienza":"#5b4b8a","Storia":"#8a5a2b","Toscana e territorio":"#6b7d3a","Saggistica":"#b5532f","Biografie":"#7d4060","Cucina":"#c0782a","Ragazzi":"#d0663f","Fumetti":"#2f7f8f","Poesia":"#8b3a4f"};
+const PROVA=["I promessi sposi","Le avventure di Pinocchio","Il nome della rosa","Il Gattopardo","Le città invisibili","Cent'anni di solitudine","La scienza in cucina","Ossi di seppia"];
+fetch("biblioteca/libri.json?"+Date.now()).then(r=>r.json()).then(l=>{
+  const lista=l.length?[...l].sort((a,b)=>(b.aggiunto||"").localeCompare(a.aggiunto||"")).slice(0,12):PROVA.map((t,i)=>({titolo:t,sezione:Object.keys(COL)[i]}));
+  document.getElementById("shelf").innerHTML=lista.map(b=>`<a class="cv" href="biblioteca/" title="${esc(b.titolo)}">${b.copertina?`<img loading="lazy" alt="" src="${/^https?:/.test(b.copertina)?"":"biblioteca/"}${esc(b.copertina)}">`:`<div class="ph" style="background:${COL[b.sezione]||"#1f3d33"}">${esc(b.titolo)}</div>`}</a>`).join("");
+}).catch(()=>{});
 </script>
 </body>
 </html>

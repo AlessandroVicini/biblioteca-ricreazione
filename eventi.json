@@ -1,0 +1,19 @@
+{
+ "_istruzioni": "Aggiungi le serate in 'serate' con data AAAA-MM-GG. Quelle passate finiscono da sole nell'elenco delle serate fatte.",
+ "serate": [
+  {
+   "data": "2026-10-31",
+   "ora": "20:00",
+   "titolo": "Halloween",
+   "descrizione": "Cena e serata horror"
+  }
+ ],
+ "passate": [
+  "Pizza e Storia",
+  "Cena al Circolo",
+  "Serata Argentina",
+  "Presentazione di «Mani cattive»",
+  "Pinocchio 1911",
+  "Concerto degli Scagnozzi di Fred"
+ ]
+}
