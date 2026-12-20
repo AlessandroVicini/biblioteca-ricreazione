@@ -399,7 +399,7 @@ async function adminUI(){
   if(!tokenSbloccato){
     try{const r=await fetch("accesso.json?"+Date.now());accesso=r.ok?await r.json():null}catch(e){accesso=null}
     if(accesso){
-      a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v16</span></h2>
+      a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v17</span></h2>
       <div class="adm" style="max-width:420px"><h3><span class="ic">${svg(LOCK)}</span>Area riservata</h3>
       ${utenti().length>1?`<label>Chi sei</label><select id="chi">${utenti().map((u,i)=>`<option value="${i}">${esc(u.nome)}</option>`).join("")}</select>`:""}
       <label>Password</label><input id="pw" type="password" autocomplete="current-password">
@@ -407,7 +407,7 @@ async function adminUI(){
       const go=async()=>{msg("Controllo…");const u=utenti()[$("#chi")?+$("#chi").value:0];try{tokenSbloccato=await decifra(u,$("#pw").value);utente={nome:u.nome,ruolo:u.ruolo||"admin"};adminUI()}catch(e){msg("❌ Password sbagliata.")}};
       $("#sblocca").onclick=go;$("#pw").onkeydown=e=>{if(e.key==="Enter")go()};$("#pw").focus();return;
     }
-    a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v16</span></h2>
+    a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v17</span></h2>
     <div class="adm" style="max-width:520px"><h3><span class="ic">${svg(LOCK)}</span>Primo accesso</h3>
     <p class="sub" style="margin:4px 0 0">Da fare una volta sola: dopo basterà la password, da qualsiasi dispositivo.</p>
     <label>Token GitHub</label><input id="sTok" type="password" autocomplete="off">
@@ -421,7 +421,7 @@ async function adminUI(){
   }
   const c=cfg();
   const H=(p,t,sub)=>`<h3><span class="ic">${svg(p)}</span>${t}</h3>${sub?`<p class="sub" style="margin:0">${sub}</p>`:""}`;
-  a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v16</span> <button class="btn ghost" id="esci" style="margin:0 0 0 auto;padding:6px 12px;font-size:.8rem">Esci</button></h2>
+  a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v17</span> <button class="btn ghost" id="esci" style="margin:0 0 0 auto;padding:6px 12px;font-size:.8rem">Esci</button></h2>
   <div class="adm"><details id="accDet"><summary style="cursor:pointer;display:flex;align-items:center;gap:10px"><span class="ic" style="width:36px;height:36px;border-radius:10px;background:var(--paper2);color:var(--green);display:grid;place-items:center">${svg(LOCK)}</span><b style="font-family:var(--serif);font-size:1.1rem">Accessi e password</b><span class="sub" style="margin:0 0 0 auto">${esc(utente?.nome||"")}</span></summary>
    <label>La mia nuova password</label><div class="row"><input id="cPw" type="password" autocomplete="new-password" placeholder="nuova password"><input id="cPw2" type="password" autocomplete="new-password" placeholder="ripetila"></div>
    <button class="btn ghost" id="cSave">${svg('<path d="M5 12l5 5L20 7"/>')}Cambia la mia password</button>
@@ -443,6 +443,7 @@ async function adminUI(){
    <div id="form" hidden>
     <div class="row"><div style="flex:0 0 96px"><label>Copertina</label><div id="anteprima"></div></div><div>
     <label>Titolo</label><input id="fTit"><label>Autore/i</label><input id="fAut"></div></div>
+    <label>ISBN (lascia vuoto se non c'è)</label><input id="fIsbn" inputmode="numeric" placeholder="978…">
     <div class="row"><div><label>Editore</label><input id="fEd"></div><div style="flex:0 0 90px"><label>Anno</label><input id="fAnno"></div></div>
     <div class="row"><div><label>Sezione · proposta in automatico</label><select id="fSez">${SEZIONI.map(s=>`<option>${s}</option>`).join("")}</select></div><div style="flex:0 0 110px"><label>Scaffale</label><input id="fPos" placeholder="es. B3"></div></div>
     <label>Trama</label><textarea id="fDesc" rows="4"></textarea>
@@ -481,7 +482,7 @@ async function adminUI(){
 }
 function manuale(){
   fotoData=null;corrente={isbn:"m-"+Date.now().toString(36),titolo:"",sezione:"Narrativa italiana",etichette:[]};
-  $("#form").hidden=false;["fTit","fAut","fEd","fAnno","fPos","fDesc"].forEach(id=>$("#"+id).value="");$("#fSez").value=corrente.sezione;$("#anteprima").innerHTML="";$("#fFoto").value="";
+  $("#form").hidden=false;["fTit","fAut","fEd","fAnno","fPos","fDesc","fIsbn"].forEach(id=>$("#"+id).value="");$("#fSez").value=corrente.sezione;$("#anteprima").innerHTML="";$("#fFoto").value="";
   if(!$("#cercaTit")){$("#fAut").insertAdjacentHTML("afterend",`<button class="btn ghost" id="cercaTit" style="margin-top:8px">${svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}Cerca titolo e autore online</button>`);$("#cercaTit").onclick=cercaTitolo}
   $("#cercaTit").hidden=false;
   msg("Scrivi titolo e autore. Puoi cercare i dati online oppure compilare tutto a mano; la foto della copertina è facoltativa.");$("#fTit").focus();
@@ -509,7 +510,7 @@ async function fotoCopertina(file){
     const v=gb?.items?.[0]?.volumeInfo,d=os?.docs?.[0];
     if(!v&&!d){$("#fTit").value=righe[0].t;msg(`Ho letto «${esc(testo)}» ma non trovo il libro online: correggi titolo e autore e salva.`);return}
     const isbn=(v?.industryIdentifiers||[]).find(x=>x.type==="ISBN_13")?.identifier||(d?.isbn||[]).find(x=>/^97[89]\d{10}$/.test(x));
-    if(isbn&&!libri.some(x=>x.isbn===isbn))corrente.isbn=isbn;
+    if(isbn&&!libri.some(x=>x.isbn===isbn)){corrente.isbn=isbn;$("#fIsbn").value=isbn}
     $("#fTit").value=v?(v.title+(v.subtitle?": "+v.subtitle:"")):(d.title+(d.subtitle?": "+d.subtitle:""));
     $("#fAut").value=(v?.authors||d?.author_name||[]).join(", ");$("#fEd").value=v?.publisher||d?.publisher?.[0]||"";$("#fAnno").value=(v?.publishedDate||"").slice(0,4)||String(d?.publish_year?.[0]||"");$("#fDesc").value=v?.description||"";
     $("#fSez").value=classifica({categorie:v?.categories||[],etichette:[],lingua:v?.language});
@@ -522,7 +523,7 @@ async function cercaTitolo(){
   try{const r=await (await fetch("https://www.googleapis.com/books/v1/volumes?maxResults=1&q="+encodeURIComponent("intitle:"+t+(a?" inauthor:"+a:"")))).json();
     const v=r.items?.[0]?.volumeInfo;if(!v)return msg("Non trovato online: compila a mano.");
     const isbn=(v.industryIdentifiers||[]).find(x=>x.type==="ISBN_13")?.identifier;
-    if(isbn&&!libri.some(x=>x.isbn===isbn))corrente.isbn=isbn;
+    if(isbn&&!libri.some(x=>x.isbn===isbn)){corrente.isbn=isbn;$("#fIsbn").value=isbn}
     $("#fTit").value=v.title+(v.subtitle?": "+v.subtitle:"");$("#fAut").value=(v.authors||[]).join(", ")||a;$("#fEd").value=v.publisher||"";$("#fAnno").value=(v.publishedDate||"").slice(0,4);$("#fDesc").value=v.description||"";
     corrente.copertina=(v.imageLinks?.thumbnail||"").replace("http:","https:").replace("&edge=curl","");corrente.categorie=v.categories||[];
     $("#fSez").value=classifica({categorie:v.categorie||v.categories||[],etichette:[],lingua:v.language});
@@ -531,6 +532,20 @@ async function cercaTitolo(){
   }catch(e){msg("❌ Ricerca non riuscita: compila a mano.")}
 }
 const msg=t=>{const m=document.getElementById("msg");if(m)m.innerHTML=t};
+function riempiForm(){
+  $("#form").hidden=false;
+  $("#fTit").value=corrente.titolo||"";$("#fAut").value=corrente.autori||"";$("#fEd").value=corrente.editore||"";$("#fAnno").value=corrente.anno||"";
+  $("#fIsbn").value=corrente.isbn&&!corrente.isbn.startsWith("m-")?corrente.isbn:"";
+  $("#fSez").value=corrente.sezione;$("#fPos").value=corrente.posizione||"";$("#fDesc").value=corrente.descrizione||"";
+  $("#anteprima").innerHTML=corrente.copertina?`<img class="cover" src="${esc(corrente.copertina)}">`:"";
+}
+function modifica(isbn){
+  const b=libri.find(x=>x.isbn===isbn);if(!b)return;
+  if($("#cercaTit"))$("#cercaTit").hidden=true;
+  fotoData=null;$("#fFoto").value="";corrente={...b,vecchio:b.isbn};riempiForm();
+  msg(`Stai modificando «${esc(b.titolo)}». Correggi e premi <b>Salva</b>.`);
+  $("#form").scrollIntoView({behavior:"smooth",block:"start"});$("#fTit").focus({preventScroll:true});
+}
 async function avvia(v){
   if($("#cercaTit"))$("#cercaTit").hidden=true;
   const isbn=v.replace(/[^\dX]/gi,"");if(isbn.length!==10&&isbn.length!==13)return msg("ISBN non valido.");
@@ -543,6 +558,7 @@ async function avvia(v){
   $("#fTit").value=corrente.titolo||"";$("#fAut").value=corrente.autori||"";$("#fEd").value=corrente.editore||"";$("#fAnno").value=corrente.anno||"";
   $("#fSez").value=corrente.sezione;$("#fPos").value=corrente.posizione||"";$("#fDesc").value=corrente.descrizione||"";
   if(corrente.copertina)$("#anteprima").innerHTML=`<img class="cover" src="${esc(corrente.copertina)}">`;
+  $("#fIsbn").value=corrente.isbn&&!corrente.isbn.startsWith("m-")?corrente.isbn:"";if(ex)corrente.vecchio=ex.isbn;
 }
 function riduci(file){if(!file)return;const img=new Image();img.onload=()=>{const k=Math.min(1,700/Math.max(img.width,img.height));const cv=document.createElement("canvas");cv.width=img.width*k;cv.height=img.height*k;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);fotoData=cv.toDataURL("image/jpeg",.82);$("#anteprima").innerHTML=`<img class="cover" src="${fotoData}">`};img.src=URL.createObjectURL(file)}
 async function salva(){
@@ -551,9 +567,14 @@ async function salva(){
   $("#salva").disabled=true;msg("Salvo…");
   try{
     const lista=await leggiLibri();
-    const b={isbn:corrente.isbn,titolo:$("#fTit").value.trim(),autori:$("#fAut").value.trim(),editore:$("#fEd").value.trim(),anno:$("#fAnno").value.trim(),sezione:$("#fSez").value,posizione:$("#fPos").value.trim(),descrizione:$("#fDesc").value.trim(),etichette:corrente.etichette||[],copertina:corrente.copertina||"",aggiunto:corrente.aggiunto||new Date().toISOString().slice(0,10)};if(corrente.approfondimento)b.approfondimento=corrente.approfondimento;
+    const nuovo=$("#fIsbn").value.replace(/[^\dX]/gi,"");
+    if(nuovo&&nuovo.length!==10&&nuovo.length!==13){$("#salva").disabled=false;return msg("L'ISBN deve avere 10 o 13 cifre (oppure lascialo vuoto).")}
+    const chiave=nuovo||(corrente.isbn&&corrente.isbn.startsWith("m-")?corrente.isbn:(corrente.vecchio&&!nuovo?"m-"+Date.now().toString(36):corrente.isbn));
+    if(chiave!==(corrente.vecchio||corrente.isbn)&&lista.some(x=>x.isbn===chiave)){$("#salva").disabled=false;return msg("C'è già un libro con questo ISBN.")}
+    const b={isbn:chiave,titolo:$("#fTit").value.trim(),autori:$("#fAut").value.trim(),editore:$("#fEd").value.trim(),anno:$("#fAnno").value.trim(),sezione:$("#fSez").value,posizione:$("#fPos").value.trim(),descrizione:$("#fDesc").value.trim(),etichette:corrente.etichette||[],copertina:corrente.copertina||"",aggiunto:corrente.aggiunto||new Date().toISOString().slice(0,10)};if(corrente.approfondimento)b.approfondimento=corrente.approfondimento;
     if(fotoData)b.copertina=await caricaFoto(b.isbn,fotoData)+"?v="+Date.now();
-    const i=lista.findIndex(x=>x.isbn===b.isbn);i>=0?lista[i]=b:lista.push(b);
+    const i=lista.findIndex(x=>x.isbn===(corrente.vecchio||b.isbn));i>=0?lista[i]=b:lista.push(b);
+    if(b.approfondimento&&corrente.vecchio&&corrente.vecchio!==b.isbn){try{await scriviPaginaAp(b)}catch(e){}}
     await scriviLibri(lista,(i>=0?"Modifica: ":"Aggiunto: ")+b.titolo);
     libri=lista;disegna();mostraLista();
     msg(`✅ «${esc(b.titolo)}» salvato. Sul sito pubblico compare entro 1-2 minuti.`);
@@ -630,7 +651,7 @@ function mostraLista(){
   $("#alist").innerHTML=libri.length?[...libri].reverse().map(b=>`<div class="ai">${b.copertina?`<img src="${esc(b.copertina)}">`:""}<span><b>${esc(b.titolo)}</b><br>${esc(b.sezione)}</span><button data-ap="${b.isbn}" title="Approfondimento">${b.approfondimento?"🎧 ✓":"🎧"}</button><button data-e="${b.isbn}">Modifica</button><button data-d="${b.isbn}">Elimina</button></div>`).join(""):"Nessun libro ancora.";
   $("#alist").onclick=async e=>{
     if(e.target.dataset.ap)return editorAp(e.target.dataset.ap);
-    if(e.target.dataset.e){$("#isbn").value=e.target.dataset.e;avvia(e.target.dataset.e);scrollTo(0,0)}
+    if(e.target.dataset.e)return modifica(e.target.dataset.e);
     if(e.target.dataset.d){const b=libri.find(x=>x.isbn===e.target.dataset.d);if(!confirm("Eliminare «"+b.titolo+"»?"))return;
       try{const lista=(await leggiLibri()).filter(x=>x.isbn!==b.isbn);await scriviLibri(lista,"Rimosso: "+b.titolo);libri=lista;disegna();mostraLista()}catch(err){alert(err.message)}}};
 }
