@@ -328,16 +328,28 @@ function classifica(info){
   if(has(/fiction|narrativa|novel|romanz|literature|letteratura/)||(dewey>=800&&dewey<900))return info.lingua==="it"&&!has(/translat|tradu/)&&info.italiano?"Narrativa italiana":"Narrativa straniera";
   return"Saggistica";
 }
+const jget=async u=>{try{const r=await fetch(u);if(!r.ok){avvisiRicerca.push(new URL(u).host+" "+r.status);return null}return await r.json()}catch(e){avvisiRicerca.push(new URL(u).host+" non raggiungibile");return null}};
+let avvisiRicerca=[];
+function isbn10(c){if(!/^978\d{10}$/.test(c))return null;const b=c.slice(3,12);let s=0;for(let i=0;i<9;i++)s+=+b[i]*(10-i);const k=(11-s%11)%11;return b+(k===10?"X":k)}
 async function cercaIsbn(isbn){
-  const out={isbn,categorie:[],etichette:[]};
-  const [g,o]=await Promise.allSettled([
-    fetch(`https://www.googleapis.com/books/v1/volumes?q=isbn:${isbn}`).then(r=>r.json()),
-    fetch(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`).then(r=>r.json())]);
-  const v=g.value?.items?.[0]?.volumeInfo;
-  if(v){Object.assign(out,{titolo:v.title+(v.subtitle?": "+v.subtitle:""),autori:(v.authors||[]).join(", "),editore:v.publisher,anno:(v.publishedDate||"").slice(0,4),descrizione:v.description,lingua:v.language,copertina:(v.imageLinks?.thumbnail||"").replace("http:","https:").replace("&edge=curl","")});out.categorie.push(...(v.categories||[]))}
-  const ol=o.value?.["ISBN:"+isbn];
-  if(ol){out.titolo||=ol.title;out.autori||=(ol.authors||[]).map(a=>a.name).join(", ");out.editore||=ol.publishers?.[0]?.name;out.anno||=(ol.publish_date||"").match(/\d{4}/)?.[0];
-    out.etichette=(ol.subjects||[]).map(s=>s.name).slice(0,12);out.dewey=ol.classifications?.dewey_decimal_class?.[0];if(!out.copertina&&ol.cover)out.copertina=ol.cover.medium||ol.cover.large}
+  avvisiRicerca=[];const out={isbn,categorie:[],etichette:[]};
+  const set=(k,v)=>{if(v&&!out[k])out[k]=v};
+  const [g1,o1,o2]=await Promise.all([
+    jget(`https://www.googleapis.com/books/v1/volumes?q=isbn:${isbn}`),
+    jget(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`),
+    jget(`https://openlibrary.org/search.json?isbn=${isbn}&fields=title,subtitle,author_name,publisher,first_publish_year,publish_year,subject,cover_i&limit=1`)]);
+  let v=g1?.items?.[0]?.volumeInfo;
+  if(!v){const g2=await jget(`https://www.googleapis.com/books/v1/volumes?q=${isbn}`);v=g2?.items?.[0]?.volumeInfo;
+    if(!v&&isbn10(isbn)){const g3=await jget(`https://www.googleapis.com/books/v1/volumes?q=isbn:${isbn10(isbn)}`);v=g3?.items?.[0]?.volumeInfo}}
+  if(v){set("titolo",v.title&&v.title+(v.subtitle?": "+v.subtitle:""));set("autori",(v.authors||[]).join(", "));set("editore",v.publisher);set("anno",(v.publishedDate||"").slice(0,4));set("descrizione",v.description);set("lingua",v.language);
+    set("copertina",(v.imageLinks?.thumbnail||v.imageLinks?.smallThumbnail||"").replace("http:","https:").replace("&edge=curl",""));out.categorie.push(...(v.categories||[]))}
+  const ol=o1?.["ISBN:"+isbn];
+  if(ol){set("titolo",ol.title&&ol.title+(ol.subtitle?": "+ol.subtitle:""));set("autori",(ol.authors||[]).map(a=>a.name).join(", "));set("editore",ol.publishers?.[0]?.name);set("anno",(ol.publish_date||"").match(/\d{4}/)?.[0]);
+    out.etichette=(ol.subjects||[]).map(s=>s.name).slice(0,12);out.dewey=ol.classifications?.dewey_decimal_class?.[0];set("copertina",ol.cover?.medium||ol.cover?.large)}
+  const d=o2?.docs?.[0];
+  if(d){set("titolo",d.title&&d.title+(d.subtitle?": "+d.subtitle:""));set("autori",(d.author_name||[]).join(", "));set("editore",d.publisher?.[0]);set("anno",String(d.publish_year?.[0]||d.first_publish_year||""));
+    if(!out.etichette.length)out.etichette=(d.subject||[]).slice(0,12);if(d.cover_i)set("copertina",`https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg`)}
+  if(!out.copertina)out.copertina="";
   if(!out.titolo)return null;
   out.sezione=classifica(out);return out;
 }
@@ -382,14 +394,14 @@ async function adminUI(){
   if(!tokenSbloccato){
     try{const r=await fetch("accesso.json?"+Date.now());accesso=r.ok?await r.json():null}catch(e){accesso=null}
     if(accesso){
-      a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v13</span></h2>
+      a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v14</span></h2>
       <div class="adm" style="max-width:420px"><h3><span class="ic">${svg(LOCK)}</span>Area riservata</h3>
       <label>Password</label><input id="pw" type="password" autocomplete="current-password">
       <button class="btn" id="sblocca">${svg('<path d="M5 12h14M13 6l6 6-6 6"/>')}Entra</button><div id="msg"></div></div>`;
       const go=async()=>{msg("Controllo…");try{tokenSbloccato=await decifra(accesso,$("#pw").value);adminUI()}catch(e){msg("❌ Password sbagliata.")}};
       $("#sblocca").onclick=go;$("#pw").onkeydown=e=>{if(e.key==="Enter")go()};$("#pw").focus();return;
     }
-    a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v13</span></h2>
+    a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v14</span></h2>
     <div class="adm" style="max-width:520px"><h3><span class="ic">${svg(LOCK)}</span>Primo accesso</h3>
     <p class="sub" style="margin:4px 0 0">Da fare una volta sola: dopo basterà la password, da qualsiasi dispositivo.</p>
     <label>Token GitHub</label><input id="sTok" type="password" autocomplete="off">
@@ -403,7 +415,7 @@ async function adminUI(){
   }
   const c=cfg();
   const H=(p,t,sub)=>`<h3><span class="ic">${svg(p)}</span>${t}</h3>${sub?`<p class="sub" style="margin:0">${sub}</p>`:""}`;
-  a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v13</span> <button class="btn ghost" id="esci" style="margin:0 0 0 auto;padding:6px 12px;font-size:.8rem">Esci</button></h2>
+  a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v14</span> <button class="btn ghost" id="esci" style="margin:0 0 0 auto;padding:6px 12px;font-size:.8rem">Esci</button></h2>
   <div class="adm"><details><summary style="cursor:pointer;display:flex;align-items:center;gap:10px"><span class="ic" style="width:36px;height:36px;border-radius:10px;background:var(--paper2);color:var(--green);display:grid;place-items:center">${svg(LOCK)}</span><b style="font-family:var(--serif);font-size:1.1rem">Cambia password o token</b></summary>
    <label>Nuovo token (lascia vuoto per tenere quello attuale)</label><input id="cToken" type="password" autocomplete="off">
    <div class="row"><div><label>Nuova password</label><input id="cPw" type="password" autocomplete="new-password"></div><div><label>Ripetila</label><input id="cPw2" type="password" autocomplete="new-password"></div></div>
@@ -465,7 +477,8 @@ async function avvia(v){
   msg("Cerco…");fotoData=null;$("#anteprima").innerHTML="";$("#fFoto").value="";
   const ex=libri.find(b=>b.isbn===isbn);
   corrente=ex?{...ex}:(await cercaIsbn(isbn))||{isbn,titolo:"",sezione:"Saggistica",etichette:[]};
-  msg(ex?"Questo libro è già in catalogo: puoi modificarlo.":corrente.titolo?"Trovato! Controlla la sezione e salva.":"Non trovato online: compila a mano.");
+  msg(ex?"Questo libro è già in catalogo: puoi modificarlo.":corrente.titolo?(corrente.autori?"Trovato! Controlla la sezione e salva.":"Trovato il titolo ma non l'autore: aggiungilo a mano."):"Non trovato nelle banche dati online"+(avvisiRicerca.length?" ("+esc([...new Set(avvisiRicerca)].join(", "))+")":"")+". Compila titolo e autore a mano, oppure usa <b>Cerca titolo e autore online</b>.");
+  if(!ex&&!corrente.titolo){if(!$("#cercaTit")){$("#fAut").insertAdjacentHTML("afterend",`<button class="btn ghost" id="cercaTit" style="margin-top:8px">Cerca titolo e autore online</button>`);$("#cercaTit").onclick=cercaTitolo}$("#cercaTit").hidden=false}
   $("#form").hidden=false;
   $("#fTit").value=corrente.titolo||"";$("#fAut").value=corrente.autori||"";$("#fEd").value=corrente.editore||"";$("#fAnno").value=corrente.anno||"";
   $("#fSez").value=corrente.sezione;$("#fPos").value=corrente.posizione||"";$("#fDesc").value=corrente.descrizione||"";
