@@ -381,11 +381,16 @@ async function caricaFoto(isbn,dataUrl){
 
 /* ---------- area admin (index.html#admin) ---------- */
 let fotoData=null,corrente=null;
-async function salvaAccesso(t,p){
-  await gh("libri.json"); // verifica che il token funzioni
-  const enc=await cifra(t,p);const ex=await gh("accesso.json");
-  await gh("accesso.json",{method:"PUT",body:JSON.stringify({message:"Accesso gestione aggiornato",content:b64(JSON.stringify(enc)),sha:ex?.sha,branch:REPO.branch})});
-  accesso=enc;try{localStorage.removeItem("bibcfg")}catch(e){}
+let utente=null;
+const utenti=()=>!accesso?[]:accesso.utenti?accesso.utenti:[{nome:"Alessandro",ruolo:"admin",...accesso}];
+async function scriviAccesso(lista,msgCommit){
+  const ex=await gh("accesso.json");const dati={utenti:lista};
+  await gh("accesso.json",{method:"PUT",body:JSON.stringify({message:msgCommit,content:b64(JSON.stringify(dati)),sha:ex?.sha,branch:REPO.branch})});
+  accesso=dati;try{localStorage.removeItem("bibcfg")}catch(e){}
+}
+async function salvaAccesso(t,p,nome="Alessandro"){ // primo accesso
+  await gh("libri.json");
+  await scriviAccesso([{nome,ruolo:"admin",...await cifra(t,p)}],"Accesso gestione creato");utente={nome,ruolo:"admin"};
 }
 async function adminUI(){
   const a=$("#admin");a.hidden=false;$("#sezioni").style.marginTop="18px";
@@ -394,14 +399,15 @@ async function adminUI(){
   if(!tokenSbloccato){
     try{const r=await fetch("accesso.json?"+Date.now());accesso=r.ok?await r.json():null}catch(e){accesso=null}
     if(accesso){
-      a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v15</span></h2>
+      a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v16</span></h2>
       <div class="adm" style="max-width:420px"><h3><span class="ic">${svg(LOCK)}</span>Area riservata</h3>
+      ${utenti().length>1?`<label>Chi sei</label><select id="chi">${utenti().map((u,i)=>`<option value="${i}">${esc(u.nome)}</option>`).join("")}</select>`:""}
       <label>Password</label><input id="pw" type="password" autocomplete="current-password">
       <button class="btn" id="sblocca">${svg('<path d="M5 12h14M13 6l6 6-6 6"/>')}Entra</button><div id="msg"></div></div>`;
-      const go=async()=>{msg("Controllo…");try{tokenSbloccato=await decifra(accesso,$("#pw").value);adminUI()}catch(e){msg("❌ Password sbagliata.")}};
+      const go=async()=>{msg("Controllo…");const u=utenti()[$("#chi")?+$("#chi").value:0];try{tokenSbloccato=await decifra(u,$("#pw").value);utente={nome:u.nome,ruolo:u.ruolo||"admin"};adminUI()}catch(e){msg("❌ Password sbagliata.")}};
       $("#sblocca").onclick=go;$("#pw").onkeydown=e=>{if(e.key==="Enter")go()};$("#pw").focus();return;
     }
-    a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v15</span></h2>
+    a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v16</span></h2>
     <div class="adm" style="max-width:520px"><h3><span class="ic">${svg(LOCK)}</span>Primo accesso</h3>
     <p class="sub" style="margin:4px 0 0">Da fare una volta sola: dopo basterà la password, da qualsiasi dispositivo.</p>
     <label>Token GitHub</label><input id="sTok" type="password" autocomplete="off">
@@ -415,11 +421,19 @@ async function adminUI(){
   }
   const c=cfg();
   const H=(p,t,sub)=>`<h3><span class="ic">${svg(p)}</span>${t}</h3>${sub?`<p class="sub" style="margin:0">${sub}</p>`:""}`;
-  a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v15</span> <button class="btn ghost" id="esci" style="margin:0 0 0 auto;padding:6px 12px;font-size:.8rem">Esci</button></h2>
-  <div class="adm"><details><summary style="cursor:pointer;display:flex;align-items:center;gap:10px"><span class="ic" style="width:36px;height:36px;border-radius:10px;background:var(--paper2);color:var(--green);display:grid;place-items:center">${svg(LOCK)}</span><b style="font-family:var(--serif);font-size:1.1rem">Cambia password o token</b></summary>
-   <label>Nuovo token (lascia vuoto per tenere quello attuale)</label><input id="cToken" type="password" autocomplete="off">
-   <div class="row"><div><label>Nuova password</label><input id="cPw" type="password" autocomplete="new-password"></div><div><label>Ripetila</label><input id="cPw2" type="password" autocomplete="new-password"></div></div>
-   <button class="btn ghost" id="cSave">${svg('<path d="M5 12l5 5L20 7"/>')}Salva</button></details></div>
+  a.innerHTML=`<h2 class="sec">Gestione biblioteca <span class="admin-badge">Admin · v16</span> <button class="btn ghost" id="esci" style="margin:0 0 0 auto;padding:6px 12px;font-size:.8rem">Esci</button></h2>
+  <div class="adm"><details id="accDet"><summary style="cursor:pointer;display:flex;align-items:center;gap:10px"><span class="ic" style="width:36px;height:36px;border-radius:10px;background:var(--paper2);color:var(--green);display:grid;place-items:center">${svg(LOCK)}</span><b style="font-family:var(--serif);font-size:1.1rem">Accessi e password</b><span class="sub" style="margin:0 0 0 auto">${esc(utente?.nome||"")}</span></summary>
+   <label>La mia nuova password</label><div class="row"><input id="cPw" type="password" autocomplete="new-password" placeholder="nuova password"><input id="cPw2" type="password" autocomplete="new-password" placeholder="ripetila"></div>
+   <button class="btn ghost" id="cSave">${svg('<path d="M5 12l5 5L20 7"/>')}Cambia la mia password</button>
+   ${utente?.ruolo==="admin"?`<hr style="border:0;border-top:1px solid var(--line);margin:20px 0 6px">
+   <b>Chi può entrare</b><div id="uList" style="margin-top:8px"></div>
+   <label>Aggiungi una persona</label><input id="nNome" placeholder="Nome (es. Bibliotecaria)">
+   <div class="row" style="margin-top:8px"><input id="nPw" type="password" autocomplete="new-password" placeholder="password (min. 12)"><input id="nPw2" type="password" autocomplete="new-password" placeholder="ripetila"></div>
+   <button class="btn" id="nAdd">${svg('<path d="M12 5v14M5 12h14"/>')}Aggiungi accesso</button>
+   <label>Nuovo token GitHub (solo se scade)</label><input id="cToken" type="password" autocomplete="off" placeholder="lascia vuoto">
+   <div class="sub" style="margin:4px 0 0">Cambiando il token, gli altri accessi vanno ricreati.</div>
+   <button class="btn ghost" id="tSave">Salva nuovo token</button>`:""}
+  </details></div>
   <div class="adm">${H('<path d="M12 5v14M5 12h14"/>',"Aggiungi un libro","Scrivi o inquadra l'ISBN: al resto pensa l'app.")}
    <div class="row" style="margin-top:14px"><input id="isbn" inputmode="numeric" placeholder="ISBN · 978…"><button class="btn" style="margin:0;flex:none" id="cerca">${svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}Cerca</button><button class="btn terra" style="margin:0;flex:none" id="scan" aria-label="Scansiona">${svg('<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 8v8M10 8v8M13 8v8M17 8v8"/>')}</button></div>
    <label class="btn ghost" style="width:100%;margin-top:10px">${svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}Foto del codice a barre<input id="fCod" type="file" accept="image/*" capture="environment" hidden></label>
@@ -437,10 +451,24 @@ async function adminUI(){
    </div><div id="msg"></div></div>
   <div class="adm" id="apEd" hidden></div>
   <div class="adm">${H('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',"Libri in catalogo","Tocca 🎧 per creare o modificare l'approfondimento di un libro.")}<div class="alist" id="alist" style="margin-top:10px">—</div></div>`;
-  $("#cSave").onclick=async()=>{const t=$("#cToken").value.trim()||tokenSbloccato,p=$("#cPw").value;
+  const lista=()=>utenti().map(u=>({...u}));
+  $("#cSave").onclick=async()=>{const p=$("#cPw").value;
     if(p.length<12)return msg("La password deve avere almeno 12 caratteri.");if(p!==$("#cPw2").value)return msg("Le due password non coincidono.");
-    try{msg("Salvo…");tokenSbloccato=t;await salvaAccesso(t,p);msg("✅ Password aggiornata. Vale da subito su tutti i dispositivi.")}catch(e){msg("❌ "+esc(e.message))}};
-  $("#esci").onclick=()=>{tokenSbloccato="";adminUI()};
+    try{msg("Salvo…");const l=lista(),k=l.findIndex(u=>u.nome===utente.nome);l[k]={nome:utente.nome,ruolo:utente.ruolo,...await cifra(tokenSbloccato,p)};
+      await scriviAccesso(l,"Password cambiata: "+utente.nome);msg("✅ Password cambiata. Vale da subito su tutti i dispositivi.");$("#cPw").value=$("#cPw2").value=""}catch(e){msg("❌ "+esc(e.message))}};
+  if($("#uList")){
+    const ul=()=>{$("#uList").innerHTML=utenti().map((u,i)=>`<div class="ai"><span><b>${esc(u.nome)}</b> · ${u.ruolo==="admin"?"amministratore":"bibliotecaria/o"}</span>${u.nome!==utente.nome?`<button data-del="${i}">Togli accesso</button>`:"<span class='sub' style='margin:0'>(tu)</span>"}</div>`).join("");
+      $("#uList").onclick=async e=>{const k=e.target.dataset.del;if(k===undefined)return;const u=utenti()[k];if(!confirm("Togliere l'accesso a "+u.nome+"?"))return;
+        try{const l=lista();l.splice(k,1);await scriviAccesso(l,"Accesso rimosso: "+u.nome);ul();msg("✅ Accesso di "+esc(u.nome)+" rimosso.")}catch(err){msg("❌ "+esc(err.message))}}};ul();
+    $("#nAdd").onclick=async()=>{const n=$("#nNome").value.trim(),p=$("#nPw").value;
+      if(!n)return msg("Scrivi il nome.");if(utenti().some(u=>u.nome.toLowerCase()===n.toLowerCase()))return msg("Esiste già un accesso con questo nome.");
+      if(p.length<12)return msg("La password deve avere almeno 12 caratteri.");if(p!==$("#nPw2").value)return msg("Le due password non coincidono.");
+      try{msg("Creo l'accesso…");const l=lista();l.push({nome:n,ruolo:"bibliotecaria",...await cifra(tokenSbloccato,p)});await scriviAccesso(l,"Nuovo accesso: "+n);
+        $("#nNome").value=$("#nPw").value=$("#nPw2").value="";ul();msg(`✅ Accesso creato per <b>${esc(n)}</b>. Entra da <b>${location.host}/biblioteca/gestione</b>, sceglie il suo nome e scrive la sua password.`)}catch(e){msg("❌ "+esc(e.message))}};
+    $("#tSave").onclick=async()=>{const t=$("#cToken").value.trim();if(!t)return msg("Incolla il nuovo token.");const p=prompt("Per confermare scrivi la tua password:");if(!p)return;
+      const vecchio=tokenSbloccato;try{tokenSbloccato=t;await gh("libri.json");await scriviAccesso([{nome:utente.nome,ruolo:"admin",...await cifra(t,p)}],"Token aggiornato");msg("✅ Token aggiornato. Ricrea gli accessi degli altri.");adminUI()}catch(e){tokenSbloccato=vecchio;msg("❌ "+esc(e.message))}};
+  }
+  $("#esci").onclick=()=>{tokenSbloccato="";utente=null;adminUI()};
   $("#cerca").onclick=()=>avvia($("#isbn").value);
   $("#isbn").onkeydown=e=>{if(e.key==="Enter")avvia(e.target.value)};
   $("#scan").onclick=scansiona;
